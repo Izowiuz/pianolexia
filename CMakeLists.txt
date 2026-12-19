@@ -20,7 +20,7 @@ list(APPEND CMAKE_MODULE_PATH "${PROJECT_SOURCE_DIR}/cmake")
 include("dependencies")
 
 # Qt needs to Qt
-qt_standard_project_setup()
+qt_standard_project_setup(REQUIRES 6.12)
 
 add_subdirectory("src")
 
