@@ -5,9 +5,9 @@ Row {
     id: root
 
     property string text: "Pianolexia"
-    property real trembleAngle: 7.0
-    property int trembleMs: 2000
-    property real trembleShift: 4.5
+    property real trembleAngle: 3.0
+    property int trembleMs: 3000
+    property real trembleShift: 2.0
 
     Repeater {
         model: root.text.length
@@ -16,8 +16,10 @@ Row {
             id: letter
 
             required property int index
+            readonly property int period: root.trembleMs * (0.8 + Math.random() * 0.4)
 
             font: Theme.titleFont
+            opacity: 0.87
             text: root.text[index]
 
             transform: [
@@ -52,19 +54,12 @@ Row {
                 }
             ]
 
-            HoverHandler {
-                id: hover
-            }
             Timer {
-                interval: root.trembleMs
+                interval: letter.period
                 repeat: true
-                running: hover.hovered
+                running: true
+                triggeredOnStart: true
 
-                onRunningChanged: if (!running) {
-                    shift.x = 0;
-                    shift.y = 0;
-                    tilt.angle = 0;
-                }
                 onTriggered: {
                     shift.x = (Math.random() - 0.5) * 2 * root.trembleShift;
                     shift.y = (Math.random() - 0.5) * 2 * root.trembleShift;

@@ -12,6 +12,7 @@ URI
 QML_FILES
     "PianolexiaStyle/qml/Theme.qml"
     "PianolexiaStyle/qml/Pane.qml"
+    "PianolexiaStyle/qml/Button.qml"
     "PianolexiaStyle/qml/ApplicationWindow.qml"
 IMPORTS
     QtQuick.Controls.Basic

@@ -29,7 +29,7 @@ QtObject {
     readonly property color text: "#1a1c20"
     readonly property color textMuted: "#6b7079"
     readonly property font titleFont: Qt.font({
-        pixelSize: 44,
+        pixelSize: 50,
         bold: true
     })
 }
