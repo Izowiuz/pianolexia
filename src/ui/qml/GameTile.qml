@@ -124,6 +124,27 @@ Pane {
                 }
             }
 
+            Item {
+                anchors.fill: parent
+                clip: true
+                opacity: hover.hovered ? 1 : 0
+
+                Behavior on opacity {
+                    NumberAnimation {
+                        duration: 300
+                    }
+                }
+
+                RectangularShadow {
+                    blur: 120
+                    color: "white"
+                    height: 120
+                    radius: 60
+                    width: 120
+                    x: hover.point.position.x - width / 2
+                    y: hover.point.position.y - height / 2
+                }
+            }
             Text {
                 anchors.centerIn: parent
                 color: Qt.tint(root.tileColor, Qt.alpha(Theme.text, 0.18))
@@ -166,27 +187,6 @@ Pane {
             font: Theme.bodyFont
             text: root.description
             wrapMode: Text.WordWrap
-        }
-    }
-    Item {
-        anchors.fill: parent
-        clip: true
-        opacity: hover.hovered ? 1 : 0
-
-        Behavior on opacity {
-            NumberAnimation {
-                duration: 300
-            }
-        }
-
-        RectangularShadow {
-            blur: 400
-            color: Qt.rgba(1, 1, 1, 0.6)
-            height: 40
-            radius: 20
-            width: 40
-            x: hover.point.position.x - width / 2
-            y: hover.point.position.y - height / 2
         }
     }
     HoverHandler {
