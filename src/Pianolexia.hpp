@@ -1,0 +1,43 @@
+#pragma once
+
+#include <QQmlEngine>
+
+#include "midi/MidiEngine.hpp"
+
+namespace pianolexia
+{
+
+// Main application class.
+// Also, interop entry point for the QML API.
+
+class Pianolexia final : public QObject
+{
+    Q_OBJECT
+    QML_ELEMENT
+    QML_SINGLETON
+    Q_DISABLE_COPY_MOVE(Pianolexia)
+    Q_PROPERTY(pianolexia::midi::MidiEngine* midi READ midi CONSTANT)
+
+public:
+    explicit Pianolexia(QObject* parent);
+    ~Pianolexia() override = default;
+
+    // Called by the QML. Ownership needs to stay on the C++ side.
+    static Pianolexia* create(QQmlEngine const* engine, QJSEngine const* scriptEngine)
+    {
+        Q_ASSERT(m_instance != nullptr);
+        Q_ASSERT(engine->thread() == scriptEngine->thread());
+
+        QJSEngine::setObjectOwnership(m_instance, QJSEngine::CppOwnership);
+        return m_instance;
+    }
+
+    midi::MidiEngine* midi() const;
+
+private:
+    inline static Pianolexia* m_instance{ nullptr };
+
+    midi::MidiEngine* m_midiEngine{ nullptr };
+};
+
+}   // namespace pianolexia

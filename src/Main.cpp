@@ -1,10 +1,42 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
+#include <spdlog/sinks/rotating_file_sink.h>
+#include <spdlog/sinks/stdout_color_sinks.h>
+
+#include "Logging.hpp"
+#include "Pianolexia.hpp"
+#include "Version.hpp"
 
 int main(int argc, char* argv[])
 {
+    // Application setup.
+    QGuiApplication::setApplicationName("Pianolexia");
+    QGuiApplication::setApplicationVersion(QString::fromUtf8(pianolexia::version::string));
+    QGuiApplication::setOrganizationName("Pianolexia");
+
+    // Logger setup.
+    auto consoleSink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
+
+    // TODO: file logs sink
+    // auto fileSink = std::make_shared<spdlog::sinks::rotating_file_sink_mt>(
+    //     (logDir + "/pianolexia.log").toStdString(), 5 * 1024 * 1024, 5, /*rotate_on_open*/ true);
+
+    spdlog::set_default_logger(
+        std::make_shared<spdlog::logger>("pianolexia", spdlog::sinks_init_list{ consoleSink }));
+    spdlog::set_pattern("%H:%M:%S.%e %^%-5l%$ %s:%# %! | %v");
+    spdlog::set_level(spdlog::level::trace);
+
+    // Connect spdlog to Qt log.
+    qInstallMessageHandler(messageHandler);
+
+    qCInfo(pianolexia::lcApp()).noquote() << QGuiApplication::applicationName() << "version"
+                                          << pianolexia::version::string << "says hello.";
+
+    // Qt setup.
     QGuiApplication app(argc, argv);
     QQmlApplicationEngine engine;
+
+    pianolexia::Pianolexia pianolexia(&app);
 
     QObject::connect(
         &engine,
