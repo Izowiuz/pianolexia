@@ -1,11 +1,17 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
+#include <QQuickStyle>
+#include <QtQml/QQmlExtensionPlugin>
 #include <spdlog/sinks/rotating_file_sink.h>
 #include <spdlog/sinks/stdout_color_sinks.h>
 
 #include "Logging.hpp"
 #include "Pianolexia.hpp"
 #include "Version.hpp"
+
+// This is mine application-wide, static style plugin and I need to make Qt gods happy (mostly
+// compiler / linker).
+Q_IMPORT_QML_PLUGIN(PianolexiaStylePlugin)
 
 int main(int argc, char* argv[])
 {
@@ -14,8 +20,10 @@ int main(int argc, char* argv[])
     QGuiApplication::setApplicationVersion(QString::fromUtf8(pianolexia::version::string));
     QGuiApplication::setOrganizationName("Pianolexia");
 
+    QQuickStyle::setStyle("PianolexiaStyle");
+
     // Logger setup.
-    auto consoleSink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
+    auto const consoleSink = std::make_shared<spdlog::sinks::stdout_color_sink_mt>();
 
     // TODO: file logs sink
     // auto fileSink = std::make_shared<spdlog::sinks::rotating_file_sink_mt>(

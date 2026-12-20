@@ -1,7 +1,10 @@
 qt_add_executable(
-        pianolexia
-        "Main.cpp"
+    pianolexia
+    "Main.cpp"
 )
+
+# Static plugin on my style and theme
+add_subdirectory("ui/style")
 
 # Version file
 configure_file(
@@ -22,6 +25,9 @@ URI
 NO_IMPORT_SCAN
 QML_FILES
     "ui/qml/Main.qml"
+    "ui/qml/GameTile.qml"
+    "ui/qml/Logo.qml"
+    "ui/qml/StartScreen.qml"
 SOURCES
     "Pianolexia.hpp"
     "Pianolexia.cpp"
@@ -36,6 +42,9 @@ target_link_libraries(
     pianolexia
 PRIVATE
     Qt6::Quick
+    Qt6::QuickControls2
     libremidi
     spdlog::spdlog
+    pianolexia_style
+    pianolexia_styleplugin
 )

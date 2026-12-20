@@ -3,17 +3,13 @@ import QtQuick.Controls
 
 import Pianolexia
 
-Window {
-    width: 800
+ApplicationWindow {
     height: 600
-    visible: true
     title: "Pianolexia"
+    visible: true
+    width: 800
 
-    ComboBox {
-        model: Pianolexia.midi.inputs
-
-        onCurrentTextChanged: {
-            Pianolexia.midi.selectedInput = currentText
-        }
+    StartScreen {
+        anchors.fill: parent
     }
 }

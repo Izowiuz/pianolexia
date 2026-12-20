@@ -23,6 +23,9 @@ include("dependencies")
 # Qt needs to Qt
 qt_standard_project_setup(REQUIRES 6.12)
 
+# QML also needs to QML
+set(QT_QML_OUTPUT_DIRECTORY "${CMAKE_BINARY_DIR}/qml")
+
 add_subdirectory("src")
 
 # not yet ready!
