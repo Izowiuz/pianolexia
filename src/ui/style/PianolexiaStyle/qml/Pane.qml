@@ -6,7 +6,7 @@ T.Pane {
 
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset, contentHeight + topPadding + bottomPadding)
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset, contentWidth + leftPadding + rightPadding)
-    padding: Theme.padding
+    padding: Theme.paddingM
 
     background: Rectangle {
         border.color: Theme.line

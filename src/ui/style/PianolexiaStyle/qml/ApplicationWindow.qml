@@ -3,4 +3,6 @@ import QtQuick.Templates as T
 
 T.ApplicationWindow {
     color: Theme.background
+    font: Theme.bodyFont
 }
+
