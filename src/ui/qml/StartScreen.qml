@@ -6,33 +6,35 @@ import PianolexiaStyle
 Item {
     id: root
 
+    signal settingsRequested
+
     ListModel {
         id: games
 
         ListElement {
-            description: "Read a note on the staff and play it on the keyboard."
+            description: qsTr("Read a note on the staff and play it on the keyboard.")
             tileColor: "#2a8c86"
-            title: "Note trainer"
+            title: qsTr("Note trainer")
         }
         ListElement {
-            description: "Read and play a line of notes."
+            description: qsTr("Read and play a line of notes.")
             tileColor: "#4a5cc4"
-            title: "Sight reading"
+            title: qsTr("Sight reading")
         }
         ListElement {
-            description: "Play scales with the correct fingering. Play hands separately, in parallel or contrary motion."
+            description: qsTr("Play scales with the correct fingering. Play hands separately, in parallel or contrary motion.")
             tileColor: "#7b4ec2"
-            title: "Scales"
+            title: qsTr("Scales")
         }
         ListElement {
-            description: "Read a chord symbol or a chord on the staff. Play the chord."
+            description: qsTr("Read a chord symbol or a chord on the staff. Play the chord.")
             tileColor: "#c24d7c"
-            title: "Chords"
+            title: qsTr("Chords")
         }
         ListElement {
-            description: "Play an interval from its name or by ear."
+            description: qsTr("Play an interval from its name or by ear.")
             tileColor: "#c4841f"
-            title: "Intervals"
+            title: qsTr("Intervals")
         }
     }
     ColumnLayout {
@@ -51,10 +53,14 @@ Item {
                 text: "Pianolexia"
             }
             Button {
-                text: "Statistics"
+                text: qsTr("Statistics")
             }
             Button {
-                text: "Settings"
+                text: qsTr("Settings")
+
+                onReleased: {
+                    root.settingsRequested();
+                }
             }
         }
         GridView {

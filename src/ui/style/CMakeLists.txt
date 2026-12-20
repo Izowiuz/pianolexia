@@ -13,6 +13,8 @@ QML_FILES
     "PianolexiaStyle/qml/Theme.qml"
     "PianolexiaStyle/qml/Pane.qml"
     "PianolexiaStyle/qml/Button.qml"
+    "PianolexiaStyle/qml/Label.qml"
+    "PianolexiaStyle/qml/StackView.qml"
     "PianolexiaStyle/qml/ApplicationWindow.qml"
 IMPORTS
     QtQuick.Controls.Basic

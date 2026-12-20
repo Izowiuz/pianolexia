@@ -28,6 +28,7 @@ QML_FILES
     "ui/qml/GameTile.qml"
     "ui/qml/Logo.qml"
     "ui/qml/StartScreen.qml"
+    "ui/qml/SettingsScreen.qml"
 SOURCES
     "Pianolexia.hpp"
     "Pianolexia.cpp"

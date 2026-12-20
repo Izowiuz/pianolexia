@@ -4,12 +4,29 @@ import QtQuick.Controls
 import Pianolexia
 
 ApplicationWindow {
-    height: 600
+    height: 720
     title: "Pianolexia"
     visible: true
-    width: 800
+    width: 1280
 
-    StartScreen {
+    StackView {
+        id: stack
+
         anchors.fill: parent
+        initialItem: startScreen
+    }
+    Component {
+        id: startScreen
+
+        StartScreen {
+            onSettingsRequested: stack.push(settingsScreen)
+        }
+    }
+    Component {
+        id: settingsScreen
+
+        SettingsScreen {
+            onBackRequested: stack.pop()
+        }
     }
 }
