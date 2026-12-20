@@ -18,7 +18,7 @@ class MidiEngine : public QObject
     QML_ELEMENT
     QML_UNCREATABLE("Interface")
     Q_PROPERTY(QStringList inputs READ inputs NOTIFY inputsChanged)
-    Q_PROPERTY(QString currentInput READ currentInput NOTIFY currentInputChanged)
+    Q_PROPERTY(QString selectedInput READ selectedInput WRITE setInput NOTIFY selectedInputChanged)
     Q_PROPERTY(bool connected READ connected NOTIFY connectedChanged)
 
 public:
@@ -30,7 +30,7 @@ public:
     virtual QStringList inputs() const = 0;
 
     // Currently selected MIDI input.
-    virtual QString currentInput() const = 0;
+    virtual QString selectedInput() const = 0;
 
     // Sets the currently selected MIDI input to the `name` one.
     virtual void setInput(QString const& name) = 0;
@@ -43,7 +43,7 @@ signals:
     void inputsChanged();
 
     // Emitted when currently selected MIDI input changed.
-    void currentInputChanged();
+    void selectedInputChanged();
 
     // Emitted when currently selected MIDI input connection state changed.
     void connectedChanged();

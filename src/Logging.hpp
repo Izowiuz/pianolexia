@@ -42,9 +42,12 @@ inline void messageHandler(QtMsgType type, QMessageLogContext const& ctx, QStrin
         return spdlog::level::info;
     }();
 
-    spdlog::default_logger_raw()->log(spdlog::source_loc{ ctx.file, ctx.line, ctx.function },
-                                      level,
-                                      "[{}] {}",
-                                      ctx.category,
-                                      msg.toStdString());
+    spdlog::default_logger_raw()->log(
+        spdlog::source_loc{ (ctx.file != nullptr) ? ctx.file : "",
+                            ctx.line,
+                            (ctx.function != nullptr) ? ctx.function : "" },
+        level,
+        "[{}] {}",
+        (ctx.category != nullptr) ? ctx.category : "",
+        msg.toStdString());
 }

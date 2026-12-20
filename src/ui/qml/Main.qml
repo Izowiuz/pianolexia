@@ -11,5 +11,9 @@ Window {
 
     ComboBox {
         model: Pianolexia.midi.inputs
+
+        onCurrentTextChanged: {
+            Pianolexia.midi.selectedInput = currentText
+        }
     }
 }
