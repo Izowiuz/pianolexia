@@ -9,7 +9,7 @@ T.Pane {
     padding: Theme.paddingM
 
     background: Rectangle {
-        border.color: Theme.line
+        border.color: Theme.border
         color: Theme.surface
         radius: Theme.radius
     }

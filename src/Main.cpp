@@ -1,6 +1,7 @@
 #include <QGuiApplication>
 #include <QQmlApplicationEngine>
 #include <QQuickStyle>
+#include <QStyleHints>
 #include <QtQml/QQmlExtensionPlugin>
 #include <spdlog/sinks/rotating_file_sink.h>
 #include <spdlog/sinks/stdout_color_sinks.h>
@@ -15,10 +16,15 @@ Q_IMPORT_QML_PLUGIN(PianolexiaStylePlugin)
 
 int main(int argc, char* argv[])
 {
+    qputenv("QT_QUICK_FLICKABLE_WHEEL_DECELERATION", "100000");
+
     // Application setup.
     QGuiApplication::setApplicationName("Pianolexia");
     QGuiApplication::setApplicationVersion(QString::fromUtf8(pianolexia::version::string));
     QGuiApplication::setOrganizationName("Pianolexia");
+
+    // I want my scrolls snappy.
+    QGuiApplication::styleHints()->setWheelScrollLines(3);
 
     QQuickStyle::setStyle("PianolexiaStyle");
 

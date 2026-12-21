@@ -196,7 +196,7 @@ Pane {
     }
     TapHandler {
         onTapped: {
-            card.wasActivated = true;
+            card.wasActivated = !card.wasActivated;
             root.activated();
         }
     }

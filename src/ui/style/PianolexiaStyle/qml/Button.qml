@@ -15,7 +15,7 @@ T.Button {
     topPadding: 7
 
     background: Rectangle {
-        border.color: control.checked ? Theme.accent : control.hovered ? Theme.textMuted : Theme.line
+        border.color: control.checked ? Theme.accent : control.hovered ? Theme.textMuted : Theme.border
         color: control.checked ? Theme.accent : Theme.surface
         radius: height / 2
 
