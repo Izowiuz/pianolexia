@@ -1,6 +1,8 @@
 import QtQuick
 import QtQuick.Templates as T
 
+// Pianolexia styled StackView.
+
 T.StackView {
     id: control
 

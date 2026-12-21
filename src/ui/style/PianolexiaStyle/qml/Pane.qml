@@ -1,6 +1,8 @@
 import QtQuick
 import QtQuick.Templates as T
 
+// Pianolexia styled Pane.
+
 T.Pane {
     id: control
 

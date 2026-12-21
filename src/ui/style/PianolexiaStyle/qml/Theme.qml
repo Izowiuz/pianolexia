@@ -1,17 +1,20 @@
 pragma Singleton
 
+// Pianolexia theme definitions.
+
 import QtQuick
 
 QtObject {
-    // Colors
+    // Colors.
     readonly property color accent: "#2f5d62"
     readonly property color background: "#eceff3"
     readonly property color border: "#dde2e8"
     readonly property color surface: "#ffffff"
     readonly property color text: "#1a1c20"
     readonly property color textMuted: "#6b7079"
+    readonly property color mainLightColor: "#ffffff"
 
-    // Fonts
+    // Fonts.
     readonly property font bodyFont: Qt.font({
         pixelSize: 16
     })
@@ -28,7 +31,7 @@ QtObject {
         source: Qt.resolvedUrl("../fonts/Bravura.otf")
     }
 
-    // Padding and spacing
+    // Padding and spacing.
     readonly property int paddingL: 24
     readonly property int paddingM: 16
     readonly property int paddingS: 8
@@ -36,11 +39,11 @@ QtObject {
     readonly property int spacingM: 16
     readonly property int spacingS: 8
 
-    // Sizes
+    // Sizes.
     readonly property size gameTileSize: Qt.size(260, 334)
     readonly property int radius: 14
 
-    // Animations
+    // Animations.
     readonly property int durationL: 300
     readonly property int durationM: 150
     readonly property int durationS: 50

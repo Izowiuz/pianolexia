@@ -4,6 +4,8 @@ import QtQuick.Layouts
 import QtQuick.Effects
 import PianolexiaStyle
 
+// GameTile component. Used on StartScreen to describe a single game.
+
 Pane {
     id: root
 
@@ -42,6 +44,7 @@ Pane {
                 }
             }
         }
+
         Rectangle {
             id: card
 
@@ -63,12 +66,14 @@ Pane {
             }
         }
     }
+
     Behavior on scale {
         NumberAnimation {
             duration: 150
             easing.type: Easing.OutCubic
         }
     }
+
     transform: [
         Rotation {
             angle: root.tiltX
@@ -105,46 +110,14 @@ Pane {
         opacity: 1 - card.progress
         spacing: Theme.spacingS
 
-        Rectangle {
+        Surface {
             Layout.fillWidth: true
             Layout.preferredHeight: 150
             topLeftRadius: Theme.radius
             topRightRadius: Theme.radius
 
-            gradient: Gradient {
-                orientation: Gradient.Horizontal
+            surfaceColor: root.tileColor
 
-                GradientStop {
-                    color: Qt.alpha(root.tileColor, 0.14)
-                    position: 0
-                }
-                GradientStop {
-                    color: Qt.alpha(root.tileColor, 0.34)
-                    position: 1
-                }
-            }
-
-            Item {
-                anchors.fill: parent
-                clip: true
-                opacity: hover.hovered ? 1 : 0
-
-                Behavior on opacity {
-                    NumberAnimation {
-                        duration: 300
-                    }
-                }
-
-                RectangularShadow {
-                    blur: 120
-                    color: "white"
-                    height: 120
-                    radius: 60
-                    width: 120
-                    x: hover.point.position.x - width / 2
-                    y: hover.point.position.y - height / 2
-                }
-            }
             Text {
                 anchors.centerIn: parent
                 color: Qt.tint(root.tileColor, Qt.alpha(Theme.text, 0.18))
@@ -162,6 +135,7 @@ Pane {
                             easing.type: Easing.OutCubic
                         }
                     }
+
                     Behavior on y {
                         NumberAnimation {
                             duration: 150
@@ -171,6 +145,7 @@ Pane {
                 }
             }
         }
+
         Label {
             Layout.leftMargin: Theme.paddingM
             Layout.rightMargin: Theme.paddingM
@@ -178,6 +153,7 @@ Pane {
             font: Theme.headingFont
             text: root.title
         }
+
         Label {
             Layout.fillHeight: true
             Layout.fillWidth: true
@@ -189,11 +165,13 @@ Pane {
             wrapMode: Text.WordWrap
         }
     }
+
     HoverHandler {
         id: hover
 
         cursorShape: Qt.PointingHandCursor
     }
+
     TapHandler {
         onTapped: {
             card.wasActivated = !card.wasActivated;

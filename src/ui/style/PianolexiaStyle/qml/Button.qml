@@ -2,6 +2,8 @@ import QtQuick
 import QtQuick.Templates as T
 import PianolexiaStyle
 
+// Pianolexia styled Button.
+
 T.Button {
     id: control
 
@@ -14,17 +16,12 @@ T.Button {
     rightPadding: 15
     topPadding: 7
 
-    background: Rectangle {
+    background: Surface {
         border.color: control.checked ? Theme.accent : control.hovered ? Theme.textMuted : Theme.border
-        color: control.checked ? Theme.accent : Theme.surface
+        surfaceColor: control.checked ? Theme.accent : Theme.surface
         radius: height / 2
 
         Behavior on border.color {
-            ColorAnimation {
-                duration: 150
-            }
-        }
-        Behavior on color {
             ColorAnimation {
                 duration: 150
             }
