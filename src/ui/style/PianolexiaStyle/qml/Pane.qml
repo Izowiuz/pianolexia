@@ -10,9 +10,10 @@ T.Pane {
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset, contentWidth + leftPadding + rightPadding)
     padding: Theme.paddingM
 
-    background: Rectangle {
-        border.color: Theme.border
-        color: Theme.surface
+    background: Surface {
+        border.color: control.hovered ? Theme.border : Theme.borderMuted
+        surfaceColor: Theme.surfaceMuted
         radius: Theme.radius
+        gradient: null
     }
 }

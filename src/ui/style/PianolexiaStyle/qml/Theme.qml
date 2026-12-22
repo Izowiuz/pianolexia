@@ -8,10 +8,14 @@ QtObject {
     // Colors.
     readonly property color accent: "#2f5d62"
     readonly property color background: "#eceff3"
-    readonly property color border: "#dde2e8"
+    readonly property color borderMuted: "#dde2e8"
+    readonly property color border: Qt.tint(borderMuted, Qt.alpha(borderStrong, 0.5))
+    readonly property color borderStrong: "#6b7079"
     readonly property color surface: "#ffffff"
+    readonly property color surfaceMuted: Qt.tint(background, Qt.alpha(surface, 0.5))
     readonly property color text: "#1a1c20"
     readonly property color textMuted: "#6b7079"
+    readonly property color textOnAccent: "#ffffff"
     readonly property color mainLightColor: "#ffffff"
 
     // Fonts.

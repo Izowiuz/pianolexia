@@ -7,6 +7,9 @@ import PianolexiaStyle
 T.Button {
     id: control
 
+    readonly property real maxTiltX: 20
+    readonly property real maxTiltY: 15
+
     bottomPadding: 7
     font.weight: Font.Medium
     hoverEnabled: true
@@ -17,21 +20,30 @@ T.Button {
     topPadding: 7
 
     background: Surface {
-        border.color: control.checked ? Theme.accent : control.hovered ? Theme.textMuted : Theme.border
+        border.color: control.checked ? Theme.accent : control.hovered ? Theme.borderStrong : Theme.borderMuted
+        lightOnHoverOnly: true
         surfaceColor: control.checked ? Theme.accent : Theme.surface
         radius: height / 2
-
-        Behavior on border.color {
-            ColorAnimation {
-                duration: 150
-            }
-        }
+        gradient: null
     }
+
     contentItem: Text {
-        color: control.checked ? Theme.surface : Theme.text
+        color: control.checked ? Theme.textOnAccent : Theme.text
         font: control.font
         horizontalAlignment: Text.AlignHCenter
         text: control.text
         verticalAlignment: Text.AlignVCenter
+    }
+
+    scale: control.pressed ? 0.95 : 1
+
+    Behavior on scale {
+        id: press
+
+        NumberAnimation {
+            duration: press.targetValue < 1 ? Theme.durationL : Theme.durationM
+            easing.type: press.targetValue < 1 ? Easing.OutCubic : Easing.OutBack
+            easing.overshoot: 3
+        }
     }
 }

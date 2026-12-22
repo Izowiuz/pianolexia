@@ -18,18 +18,21 @@ Item {
             margins: Theme.spacingL
             top: parent.top
         }
+
         RowLayout {
             Label {
                 Layout.fillWidth: true
                 font: Theme.titleFont
                 text: qsTr("Settings")
             }
+
             Button {
                 text: qsTr("Main Menu")
 
                 onClicked: root.backRequested()
             }
         }
+
         ColumnLayout {
             ScrollView {
                 id: scroll
@@ -66,6 +69,7 @@ Item {
                                         text: qsTr("Reset appearance")
                                     }
                                 }
+
                                 Rectangle {
                                     Layout.fillWidth: true
                                     Layout.preferredHeight: 160
@@ -74,6 +78,7 @@ Item {
                                 }
                             }
                         }
+
                         GridLayout {
                             Layout.fillWidth: true
                             columnSpacing: Theme.spacingL
@@ -91,6 +96,7 @@ Item {
                                         model: ["English", "Polski"]
                                     }
                                 }
+
                                 ColumnLayout {
                                     Layout.fillWidth: true
                                     spacing: Theme.spacingS
@@ -98,6 +104,7 @@ Item {
                                     FieldLabel {
                                         text: qsTr("Last lesson")
                                     }
+
                                     RowLayout {
                                         Button {
                                             text: qsTr("Today")
@@ -132,10 +139,12 @@ Item {
                                     label: qsTr("Theme")
                                 }
                             }
+
                             Group {
                                 title: qsTr("Colors")
 
                                 GridLayout {
+
                                     Layout.fillWidth: true
                                     columnSpacing: Theme.spacingM
                                     columns: Math.max(1, Math.floor(width / 165))
@@ -173,6 +182,7 @@ Item {
                                     }
                                 }
                             }
+
                             Group {
                                 title: qsTr("Cursor and staff")
 
@@ -208,6 +218,7 @@ Item {
             color: Theme.line
             radius: 16
         }
+
         FieldLabel {
             id: label
 
@@ -215,6 +226,7 @@ Item {
             wrapMode: Text.WordWrap
         }
     }
+
     component Field: ColumnLayout {
         property alias label: label.text
 
@@ -225,11 +237,13 @@ Item {
             id: label
         }
     }
+
     component FieldLabel: Label {
         color: Theme.textMuted
         font.pixelSize: 14
         font.weight: Font.DemiBold
     }
+
     component Group: Pane {
         default property alias content: column.data
         property alias title: title.text

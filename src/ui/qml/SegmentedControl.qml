@@ -4,6 +4,8 @@ import QtQuick.Effects
 import QtQuick.Layouts
 import PianolexiaStyle
 
+// Switch-like, segmented button kinda.
+
 Item {
     id: root
 
@@ -19,9 +21,9 @@ Item {
         anchors.fill: parent
         color: Theme.background
         radius: height / 2
-        border.color: Theme.border
+        border.color: Theme.borderMuted
 
-        Rectangle {
+        Surface {
             id: selection
 
             readonly property Item selectedSegment: repeater.count > 0 ? repeater.itemAt(root.currentIndex) : null
@@ -32,15 +34,19 @@ Item {
             width: selectedSegment?.width ?? 0
             height: selectedSegment?.height ?? 0
             radius: height / 2
-            border {
-                color: Theme.border
-                width: 1
+            surfaceColor: Theme.surface
+            gradient: null
+            border.color: hover?.hovered ? Theme.borderStrong : Theme.borderMuted
+
+            HoverHandler {
+                id: hover
             }
 
             Behavior on x {
                 id: move
 
                 SequentialAnimation {
+
                     ParallelAnimation {
                         NumberAnimation {
                             target: selection
@@ -49,6 +55,7 @@ Item {
                             duration: Theme.durationL
                             easing.type: Easing.InCubic
                         }
+
                         NumberAnimation {
                             target: selection
                             property: "width"
@@ -56,6 +63,7 @@ Item {
                             duration: Theme.durationL
                             easing.type: Easing.InCubic
                         }
+
                         NumberAnimation {
                             target: selection
                             property: "height"
@@ -64,7 +72,9 @@ Item {
                             easing.type: Easing.InCubic
                         }
                     }
+
                     ParallelAnimation {
+
                         NumberAnimation {
                             target: selection
                             property: "x"
@@ -72,6 +82,7 @@ Item {
                             duration: Theme.durationL
                             easing.type: Easing.OutBack
                         }
+
                         NumberAnimation {
                             target: selection
                             property: "width"
@@ -79,6 +90,7 @@ Item {
                             duration: Theme.durationL
                             easing.type: Easing.OutBack
                         }
+
                         NumberAnimation {
                             target: selection
                             property: "height"
@@ -89,8 +101,6 @@ Item {
                     }
                 }
             }
-
-            color: Theme.surface
         }
 
         RowLayout {
@@ -100,6 +110,7 @@ Item {
                 fill: parent
                 margins: 2
             }
+
             Repeater {
                 id: repeater
 
@@ -126,6 +137,8 @@ Item {
 
                     HoverHandler {
                         id: hover
+
+                        enabled: !selected
                     }
 
                     TapHandler {
