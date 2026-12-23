@@ -38,6 +38,14 @@ SOURCES
     "midi/MidiEngine.hpp"
     "midi/LibreMidiEngine.hpp"
     "midi/LibreMidiEngine.cpp"
+RESOURCES
+    "ui/images/game-tiles/chords.svg"
+    "ui/images/game-tiles/ear-training.svg"
+    "ui/images/game-tiles/intervals.svg"
+    "ui/images/game-tiles/note-trainer.svg"
+    "ui/images/game-tiles/scales.svg"
+    "ui/images/game-tiles/sight-reading.svg"
+    "ui/images/game-tiles/songs.svg"
 )
 
 target_link_libraries(

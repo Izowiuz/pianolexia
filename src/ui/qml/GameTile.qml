@@ -16,6 +16,7 @@ Pane {
     readonly property real tiltX: hover.hovered ? (0.5 - hover.point.position.y / height) * 2 * maxTilt : 0
     readonly property real tiltY: hover.hovered ? (hover.point.position.x / width - 0.5) * 2 * maxTilt : 0
     required property string title
+    required property url icon
 
     signal activated
 
@@ -74,43 +75,14 @@ Pane {
         }
     }
 
-    transform: [
-        Rotation {
-            angle: root.tiltX
-            distanceToPlane: 900
-
-            axis {
-                x: 1
-                y: 0
-                z: 0
-            }
-            origin {
-                x: root.width / 2
-                y: root.height / 2
-            }
-        },
-        Rotation {
-            angle: root.tiltY
-            distanceToPlane: 900
-
-            axis {
-                x: 0
-                y: 1
-                z: 0
-            }
-            origin {
-                x: root.width / 2
-                y: root.height / 2
-            }
-        }
-    ]
-
     ColumnLayout {
         anchors.fill: parent
         opacity: 1 - card.progress
         spacing: Theme.spacingS
 
         Surface {
+            id: header
+
             Layout.fillWidth: true
             Layout.preferredHeight: 150
             topLeftRadius: Theme.radius
@@ -118,12 +90,67 @@ Pane {
 
             surfaceColor: root.tileColor
 
-            Text {
+            transform: [
+                Rotation {
+                    angle: root.tiltX
+                    distanceToPlane: 900
+
+                    axis {
+                        x: 1
+                        y: 0
+                        z: 0
+                    }
+                    origin {
+                        x: root.width / 2
+                        y: root.height / 2
+                    }
+
+                    Behavior on angle {
+                        NumberAnimation {
+                            duration: 150
+                            easing.type: Easing.OutCubic
+                        }
+                    }
+                },
+                Rotation {
+                    angle: root.tiltY
+                    distanceToPlane: 900
+
+                    axis {
+                        x: 0
+                        y: 1
+                        z: 0
+                    }
+                    origin {
+                        x: root.width / 2
+                        y: root.height / 2
+                    }
+
+                    Behavior on angle {
+                        NumberAnimation {
+                            duration: 150
+                            easing.type: Easing.OutCubic
+                        }
+                    }
+                }
+            ]
+
+            Image {
+                id: gameIcon
+
                 anchors.centerIn: parent
-                color: Qt.tint(root.tileColor, Qt.alpha(Theme.text, 0.18))
-                font.family: Theme.musicFontFamily
-                font.pixelSize: 72
-                text: String.fromCharCode(0xE080 + root.index)
+                fillMode: Image.PreserveAspectFit
+                source: root.icon
+                sourceSize.width: width * 0.7
+                sourceSize.height: height * 0.7
+                visible: false
+            }
+
+            MultiEffect {
+                source: gameIcon
+                anchors.fill: gameIcon
+                colorization: 1.0
+                colorizationColor: Qt.tint(root.tileColor, Qt.alpha(Theme.text, 0.18))
 
                 transform: Translate {
                     x: root.tiltY * 1.5
