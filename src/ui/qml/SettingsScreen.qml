@@ -97,22 +97,22 @@ Item {
                                     }
                                 }
 
-                                ColumnLayout {
-                                    Layout.fillWidth: true
-                                    spacing: Theme.spacingS
+                                ComboBoxField {
+                                    label: qsTr("Apply to")
 
-                                    FieldLabel {
-                                        text: qsTr("Last lesson")
-                                    }
+                                    model: ListModel {
+                                        ListElement {
+                                            name: "a"
+                                        }
 
-                                    RowLayout {
-                                        Button {
-                                            text: qsTr("Today")
+                                        ListElement {
+                                            name: "b"
+                                        }
+
+                                        ListElement {
+                                            name: "c"
                                         }
                                     }
-                                }
-                                Field {
-                                    label: qsTr("Apply to")
                                 }
                                 Field {
                                     label: qsTr("MIDI input")
@@ -203,6 +203,15 @@ Item {
                     }
                 }
             }
+        }
+    }
+
+    component ComboBoxField: Field {
+        property alias model: comboBox.model
+
+        ComboBox {
+            id: comboBox
+            Layout.fillWidth: true
         }
     }
 
