@@ -8,6 +8,8 @@ layout(std140, binding = 0) uniform buf {
     float qt_Opacity;
     // Intensity of my light.
     float intensity;
+    // Its color!
+    vec4 lightColor;
     // What is and is not considered a mask.
     float maskThreshold;
 };

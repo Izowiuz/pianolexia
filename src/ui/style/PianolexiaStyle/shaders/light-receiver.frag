@@ -7,6 +7,8 @@ layout(std140, binding = 0) uniform buf {
     float qt_Opacity;
     // Intensity of my light.
     float intensity;
+    // Its color!
+    vec4 lightColor;
     // What is and is not considered a mask.
     float maskThreshold;
 };
@@ -16,5 +18,5 @@ layout(binding = 2) uniform sampler2D mask;
 void main() {
       float shape = smoothstep(0.0, maskThreshold, texture(mask, coord).a);
       float lit = texture(lightField, windowCoord).a;
-      fragColor = vec4(lit * intensity * shape) * qt_Opacity;
+      fragColor = lightColor * (lit * intensity * shape) * qt_Opacity;
 }

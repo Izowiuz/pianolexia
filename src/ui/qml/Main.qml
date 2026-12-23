@@ -10,6 +10,8 @@ ApplicationWindow {
     visible: true
     width: 1280
 
+    background: MainBackground {}
+
     // Main stack of the Pianolexia.
     StackView {
         id: stack

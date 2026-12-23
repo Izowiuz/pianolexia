@@ -11,6 +11,7 @@ ShaderEffect {
     property real maskThreshold: 0.1
     readonly property ShaderEffectSource lightField: Light.lightField?.lightFieldTexture ?? null
     readonly property ShaderEffectSource mask: maskTexture
+    property color lightColor: "white"
 
     vertexShader: "qrc:/qt/qml/PianolexiaStyle/PianolexiaStyle/shaders/light-receiver.vert.qsb"
     fragmentShader: "qrc:/qt/qml/PianolexiaStyle/PianolexiaStyle/shaders/light-receiver.frag.qsb"

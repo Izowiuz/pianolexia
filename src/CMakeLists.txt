@@ -30,6 +30,7 @@ QML_FILES
     "ui/qml/StartScreen.qml"
     "ui/qml/SettingsScreen.qml"
     "ui/qml/SegmentedControl.qml"
+    "ui/qml/MainBackground.qml"
 SOURCES
     "Pianolexia.hpp"
     "Pianolexia.cpp"
