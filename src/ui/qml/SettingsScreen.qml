@@ -221,9 +221,9 @@ Item {
 
                                 ComboBoxField {
                                     label: qsTr("MIDI input")
-                                    model: Pianolexia.midi.inputs
-                                    currentIndex: Pianolexia.midi.inputs.indexOf(Pianolexia.midi.selectedInput)
-                                    onActivated: index => Pianolexia.midi.selectedInput = Pianolexia.midi.inputs[index]
+                                    model: Pianolexia.midiEngine.inputs
+                                    currentIndex: Pianolexia.midiEngine.inputs.indexOf(Pianolexia.midiEngine.selectedInput)
+                                    onActivated: index => Pianolexia.midiEngine.selectedInput = Pianolexia.midiEngine.inputs[index]
                                 }
 
                                 ComboBoxField {

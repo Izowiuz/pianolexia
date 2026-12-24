@@ -1,17 +1,24 @@
 #pragma once
 
+#include <QDateTime>
 #include <QString>
+#include <QtQml/qqmlregistration.h>
 
 namespace pianolexia::notification
 {
-Q_NAMESPACE
+// All the stuff concerning a single Notification.
 
-enum class Type : std::uint8_t { Info = 0, Warning = 1, Error = 2 };
-Q_ENUM_NS(Type)
+Q_NAMESPACE
+QML_NAMED_ELEMENT(Notification)
+
+enum class Severity : quint8 { Info = 0, Warning = 1, Error = 2 };
+Q_ENUM_NS(Severity)
 
 struct Notification {
-    Type type = Type::Info;
-    QString text;
+    Severity severity = Severity::Info;
+    QString message;
+    QDateTime timestamp = QDateTime::currentDateTimeUtc();
+    bool seen{ false };
 };
 
 }   // namespace pianolexia::notification

@@ -37,6 +37,7 @@ QML_FILES
     "ui/qml/SettingsScreen.qml"
     "ui/qml/SegmentedControl.qml"
     "ui/qml/MainBackground.qml"
+    "ui/qml/Notifications.qml"
 SOURCES
     "Pianolexia.hpp"
     "Pianolexia.cpp"

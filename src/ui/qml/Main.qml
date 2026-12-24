@@ -1,6 +1,7 @@
 import QtQuick
 import QtQuick.Controls
 import QtQuick.Effects
+import QtQuick.Layouts
 import PianolexiaStyle
 import Pianolexia
 
@@ -68,5 +69,42 @@ ApplicationWindow {
         // Listen. Listen traveler. I know that singletons are bad,
         // but they are also handy and I do not know different technique for QML usage.
         Light.lightField = lightField;
+    }
+
+    ColumnLayout {
+        anchors {
+            top: parent.top
+            left: parent.left
+            margins: 40
+        }
+
+        Button {
+            text: "ERROR"
+            onReleased: {
+                Pianolexia.notificationCenter.notificationsModel.prepend(Notification.Error, "Lalala >:[");
+            }
+        }
+
+        Button {
+            text: "WARNING"
+            onReleased: {
+                Pianolexia.notificationCenter.notificationsModel.prepend(Notification.Warning, "Lalala >:|");
+            }
+        }
+
+        Button {
+            text: "INFO"
+            onReleased: {
+                Pianolexia.notificationCenter.notificationsModel.prepend(Notification.Info, "Lalala :]");
+            }
+        }
+    }
+
+    Notifications {
+        anchors {
+            right: parent.right
+            bottom: parent.bottom
+            margins: 40
+        }
     }
 }

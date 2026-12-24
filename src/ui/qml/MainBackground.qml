@@ -132,7 +132,7 @@ Item {
                 anchors.fill: parent
                 source: notesCanva
                 maskThreshold: root.noteAlpha
-                lightColor: "#c4841f"
+                lightColor: Theme.amberLightColor
                 intensity: intensity
             }
 

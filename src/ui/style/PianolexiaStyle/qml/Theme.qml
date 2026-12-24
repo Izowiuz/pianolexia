@@ -6,7 +6,7 @@ import QtQuick
 
 QtObject {
     // Colors.
-    readonly property color accent: "#2f5d62"
+    readonly property color accent: "#3b6e8f"
     readonly property color background: "#eceff3"
     readonly property color borderMuted: "#dde2e8"
     readonly property color border: Qt.tint(borderMuted, Qt.alpha(borderStrong, 0.5))
@@ -17,6 +17,10 @@ QtObject {
     readonly property color textMuted: "#6b7079"
     readonly property color textOnAccent: "#ffffff"
     readonly property color mainLightColor: "#ffffff"
+    readonly property color infoColor: "#3b6e8f"
+    readonly property color warningColor: "#9d691c"
+    readonly property color errorColor: "#b04a3f"
+    readonly property color amberLightColor: "#c4841f"
 
     // Fonts.
     readonly property font bodyFont: Qt.font({

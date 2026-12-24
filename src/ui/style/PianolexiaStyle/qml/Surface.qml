@@ -8,7 +8,7 @@ Item {
 
     required property color surfaceColor
     property bool lightOnHoverOnly: false
-
+    property bool lightOnBorderOnly: false
     property alias radius: background.radius
     property alias border: background.border
     property alias topLeftRadius: background.topLeftRadius
@@ -16,6 +16,7 @@ Item {
     property alias bottomLeftRadius: background.bottomLeftRadius
     property alias bottomRightRadius: background.bottomRightRadius
     property alias gradient: background.gradient
+    property alias lightColor: receiver.lightColor
 
     Rectangle {
         id: background
@@ -41,10 +42,22 @@ Item {
         }
     }
 
+    Rectangle {
+        id: ring
+
+        anchors.fill: parent
+        border.width: 2
+        color: "transparent"
+        radius: background.radius
+        visible: false
+    }
+
     LightReceiver {
+        id: receiver
+
         anchors.fill: parent
         opacity: root.enabled && (!root.lightOnHoverOnly || hover.hovered) ? 1 : 0
-        source: background
+        source: root.lightOnBorderOnly ? ring : background
 
         Behavior on opacity {
             NumberAnimation {

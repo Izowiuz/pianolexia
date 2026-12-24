@@ -3,6 +3,7 @@
 #include <QQmlEngine>
 
 #include "midi/MidiEngine.hpp"
+#include "notification/NotificationCenter.hpp"
 
 namespace pianolexia
 {
@@ -15,18 +16,15 @@ namespace profile
 class ProfileManager;
 }   // namespace profile
 
-namespace notification
-{
-class NotificationCenter;
-}
-
 class Pianolexia final : public QObject
 {
     Q_OBJECT
     QML_ELEMENT
     QML_SINGLETON
     Q_DISABLE_COPY_MOVE(Pianolexia)
-    Q_PROPERTY(pianolexia::midi::MidiEngine* midi READ midi CONSTANT)
+    Q_PROPERTY(pianolexia::midi::MidiEngine* midiEngine READ midiEngine CONSTANT)
+    Q_PROPERTY(pianolexia::notification::NotificationCenter* notificationCenter READ
+                   notificationCenter CONSTANT)
 
 public:
     explicit Pianolexia(QObject* parent);
@@ -42,7 +40,15 @@ public:
         return m_instance;
     }
 
-    midi::MidiEngine* midi() const;
+    // Q_PROPERTY getters --->
+
+    midi::MidiEngine* midiEngine() const;
+    notification::NotificationCenter* notificationCenter() const;
+
+    // Q_PROPERTY getters <---
+
+    // Helper that copies specified text to the system clipboard.
+    Q_INVOKABLE void copyToClipboard(QString const& text) const;
 
 private:
     inline static Pianolexia* m_instance{ nullptr };

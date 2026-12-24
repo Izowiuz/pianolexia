@@ -1,5 +1,8 @@
 #include "Pianolexia.hpp"
 
+#include <QClipboard>
+#include <QGuiApplication>
+
 #include "midi/LibreMidiEngine.hpp"
 #include "notification/NotificationCenter.hpp"
 #include "profile/ProfileManager.hpp"
@@ -16,9 +19,19 @@ Pianolexia::Pianolexia(QObject* parent)
     m_instance = this;
 }
 
-midi::MidiEngine* Pianolexia::midi() const
+midi::MidiEngine* Pianolexia::midiEngine() const
 {
     return m_midiEngine;
+}
+
+notification::NotificationCenter* Pianolexia::notificationCenter() const
+{
+    return m_notificationCenter;
+}
+
+void Pianolexia::copyToClipboard(QString const& text) const
+{
+    QGuiApplication::clipboard()->setText(text);
 }
 
 }   // namespace pianolexia

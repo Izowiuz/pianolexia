@@ -48,9 +48,8 @@ int main(int argc, char* argv[])
 
     // Qt setup.
     QGuiApplication app(argc, argv);
-    QQmlApplicationEngine engine;
-
     pianolexia::Pianolexia pianolexia(&app);
+    QQmlApplicationEngine engine;
 
     QObject::connect(
         &engine,
