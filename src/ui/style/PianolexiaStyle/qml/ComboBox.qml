@@ -18,17 +18,6 @@ T.ComboBox {
     rightPadding: 15 + indicator.width + spacing
     spacing: Theme.spacingS
     topPadding: 7
-    scale: control.pressed ? 0.95 : 1
-
-    Behavior on scale {
-        id: press
-
-        NumberAnimation {
-            duration: press.targetValue < 1 ? Theme.durationL : Theme.durationM
-            easing.type: press.targetValue < 1 ? Easing.OutCubic : Easing.OutBack
-            easing.overshoot: 3
-        }
-    }
 
     background: Surface {
         border.color: control.hovered || control.popup.visible ? Theme.borderStrong : Theme.borderMuted
@@ -36,6 +25,18 @@ T.ComboBox {
         surfaceColor: Theme.surface
         radius: height / 2
         gradient: null
+
+        scale: control.pressed ? 0.95 : 1
+
+        Behavior on scale {
+            id: press
+
+            NumberAnimation {
+                duration: press.targetValue < 1 ? Theme.durationL : Theme.durationM
+                easing.type: press.targetValue < 1 ? Easing.OutCubic : Easing.OutBack
+                easing.overshoot: 3
+            }
+        }
     }
 
     contentItem: Text {
@@ -80,9 +81,7 @@ T.ComboBox {
         padding: Theme.paddingS / 2
         topMargin: Theme.spacingS
         width: control.width
-        parent: control.parent
-        x: control.x
-        y: control.y + control.height + Theme.spacingS
+        y: control.height + Theme.spacingS
 
         background: Surface {
             border.color: Theme.borderMuted

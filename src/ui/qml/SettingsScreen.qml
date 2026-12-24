@@ -2,11 +2,72 @@ import QtQuick
 import QtQuick.Controls
 import QtQuick.Layouts
 import PianolexiaStyle
+import Pianolexia
 
 Item {
     id: root
 
     signal backRequested
+
+    ListModel {
+        id: gamesModel
+
+        ListElement {
+            name: qsTr("All")
+        }
+
+        ListElement {
+            name: qsTr("Note trainer")
+        }
+
+        ListElement {
+            name: qsTr("Sight reading")
+        }
+
+        ListElement {
+            name: qsTr("Scales")
+        }
+
+        ListElement {
+            name: qsTr("Chords")
+        }
+
+        ListElement {
+            name: qsTr("Intervals")
+        }
+
+        ListElement {
+            name: qsTr("Ear training")
+        }
+
+        ListElement {
+            name: qsTr("Songs")
+        }
+    }
+
+    ListModel {
+        id: languagesModel
+
+        ListElement {
+            name: "English"
+        }
+
+        ListElement {
+            name: "Polski"
+        }
+    }
+
+    ListModel {
+        id: noteNamesModel
+
+        ListElement {
+            name: qsTr("English (C4)")
+        }
+
+        ListElement {
+            name: qsTr("Polish (c1)")
+        }
+    }
 
     ColumnLayout {
         spacing: Theme.spacingM
@@ -86,43 +147,38 @@ Item {
                             rowSpacing: Theme.spacingL
 
                             Group {
+                                id: generalGroup
+
                                 title: qsTr("General")
+                                Layout.fillWidth: true
+                                Layout.preferredWidth: 250
 
-                                Field {
+                                ComboBoxField {
                                     label: qsTr("Language")
-
-                                    SegmentedControl {
-                                        Layout.fillWidth: true
-                                        model: ["English", "Polski"]
-                                    }
+                                    model: languagesModel
                                 }
 
                                 ComboBoxField {
                                     label: qsTr("Apply to")
-
-                                    model: ListModel {
-                                        ListElement {
-                                            name: "a"
-                                        }
-
-                                        ListElement {
-                                            name: "b"
-                                        }
-
-                                        ListElement {
-                                            name: "c"
-                                        }
-                                    }
+                                    model: gamesModel
                                 }
-                                Field {
+
+                                ComboBoxField {
                                     label: qsTr("MIDI input")
+                                    model: Pianolexia.midi.inputs
+                                    currentIndex: Pianolexia.midi.inputs.indexOf(Pianolexia.midi.selectedInput)
+                                    onActivated: index => Pianolexia.midi.selectedInput = Pianolexia.midi.inputs[index]
                                 }
-                                Field {
+
+                                ComboBoxField {
                                     label: qsTr("Note names")
+                                    model: noteNamesModel
                                 }
-                                Field {
+
+                                SwitchField {
                                     label: qsTr("Wrong note sound")
                                 }
+
                                 Field {
                                     label: qsTr("On-screen keyboard")
                                 }
@@ -141,7 +197,11 @@ Item {
                             }
 
                             Group {
+                                id: colorsGroup
+
                                 title: qsTr("Colors")
+                                Layout.fillWidth: true
+                                Layout.preferredWidth: generalGroup.Layout.preferredWidth * 2
 
                                 GridLayout {
 
@@ -184,6 +244,11 @@ Item {
                             }
 
                             Group {
+                                id: staffGroup
+
+                                Layout.fillWidth: true
+                                Layout.preferredWidth: 250
+
                                 title: qsTr("Cursor and staff")
 
                                 Field {
@@ -206,16 +271,36 @@ Item {
         }
     }
 
+    component SwitchField: Field {
+        id: root
+
+        Switch {
+            id: control
+        }
+    }
+
     component ComboBoxField: Field {
-        property alias model: comboBox.model
+        id: root
+
+        property alias model: control.model
+        property alias currentIndex: control.currentIndex
+
+        signal activated(int index)
 
         ComboBox {
-            id: comboBox
+            id: control
+
             Layout.fillWidth: true
+
+            onActivated: function (index) {
+                root.activated(index);
+            }
         }
     }
 
     component ColorField: RowLayout {
+        id: root
+
         property alias label: label.text
 
         Layout.fillWidth: true
@@ -237,6 +322,8 @@ Item {
     }
 
     component Field: ColumnLayout {
+        id: root
+
         property alias label: label.text
 
         Layout.fillWidth: true
@@ -248,17 +335,20 @@ Item {
     }
 
     component FieldLabel: Label {
+        id: root
+
         color: Theme.textMuted
         font.pixelSize: 14
         font.weight: Font.DemiBold
     }
 
     component Group: Pane {
+        id: root
+
         default property alias content: column.data
         property alias title: title.text
 
         Layout.alignment: Qt.AlignTop
-        Layout.fillWidth: true
 
         ColumnLayout {
             id: column

@@ -8,7 +8,7 @@ ShaderEffect {
 
     required property Item source
     property real intensity: 1.0
-    property real maskThreshold: 0.1
+    property real maskThreshold: 1.0
     readonly property ShaderEffectSource lightField: Light.lightField?.lightFieldTexture ?? null
     readonly property ShaderEffectSource mask: maskTexture
     property color lightColor: "white"

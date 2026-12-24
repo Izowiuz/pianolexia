@@ -26,13 +26,21 @@ Item {
         Surface {
             id: selection
 
-            readonly property Item selectedSegment: repeater.count > 0 ? repeater.itemAt(root.currentIndex) : null
+            property real position: root.currentIndex
+            property real squeeze: 0
             readonly property real squeezedSize: row.height * 0.6
+            readonly property int fromIndex: Math.max(0, Math.min(Math.floor(position), repeater.count - 2))
+            readonly property Item fromSegment: repeater.count > 0 ? repeater.itemAt(fromIndex) : null
+            readonly property Item toSegment: repeater.count > 1 ? repeater.itemAt(fromIndex + 1) : fromSegment
+            readonly property real fraction: position - fromIndex
+            readonly property real segmentX: fromSegment ? fromSegment.x + (toSegment.x - fromSegment.x) * fraction : 0
+            readonly property real segmentWidth: fromSegment ? fromSegment.width + (toSegment.width - fromSegment.width) * fraction : 0
 
-            x: (selectedSegment?.x ?? 0) + row.anchors.leftMargin
             anchors.verticalCenter: parent.verticalCenter
-            width: selectedSegment?.width ?? 0
-            height: selectedSegment?.height ?? 0
+            height: row.height + (squeezedSize - row.height) * squeeze
+            width: segmentWidth + (squeezedSize - segmentWidth) * squeeze
+            x: row.x + segmentX + (segmentWidth - width) / 2
+
             radius: height / 2
             surfaceColor: Theme.surface
             gradient: null
@@ -42,42 +50,32 @@ Item {
                 id: hover
             }
 
-            Behavior on x {
+            Behavior on position {
                 id: move
 
                 SequentialAnimation {
-
                     ParallelAnimation {
                         NumberAnimation {
                             target: selection
-                            property: "x"
-                            to: (selection.x + move.targetValue + selection.width - selection.squeezedSize) / 2
+                            property: "position"
+                            to: (selection.position + move.targetValue) / 2
                             duration: Theme.durationL
                             easing.type: Easing.InCubic
                         }
 
                         NumberAnimation {
                             target: selection
-                            property: "width"
-                            to: selection.squeezedSize
-                            duration: Theme.durationL
-                            easing.type: Easing.InCubic
-                        }
-
-                        NumberAnimation {
-                            target: selection
-                            property: "height"
-                            to: selection.squeezedSize
+                            property: "squeeze"
+                            to: 1
                             duration: Theme.durationL
                             easing.type: Easing.InCubic
                         }
                     }
 
                     ParallelAnimation {
-
                         NumberAnimation {
                             target: selection
-                            property: "x"
+                            property: "position"
                             to: move.targetValue
                             duration: Theme.durationL
                             easing.type: Easing.OutBack
@@ -85,16 +83,8 @@ Item {
 
                         NumberAnimation {
                             target: selection
-                            property: "width"
-                            to: selection.selectedSegment?.width ?? 0
-                            duration: Theme.durationL
-                            easing.type: Easing.OutBack
-                        }
-
-                        NumberAnimation {
-                            target: selection
-                            property: "height"
-                            to: row.height
+                            property: "squeeze"
+                            to: 0
                             duration: Theme.durationL
                             easing.type: Easing.OutBack
                         }
