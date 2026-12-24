@@ -18,6 +18,7 @@ class LibreMidiEngine final : public MidiEngine
 {
     Q_OBJECT
     Q_DISABLE_COPY_MOVE(LibreMidiEngine)
+    QML_UNCREATABLE("Owned by Pianolexia C++ side")
 
 public:
     explicit LibreMidiEngine(QObject* parent);

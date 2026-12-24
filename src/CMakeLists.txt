@@ -12,11 +12,17 @@ configure_file(
     "${PROJECT_BINARY_DIR}/generated/Version.hpp"
     @ONLY
 )
+
 target_include_directories(
     pianolexia
-PRIVATE
+    PRIVATE
     "${PROJECT_BINARY_DIR}/generated"
+    # QTBUG-93443: generated QML type registration includes headers by file name only.
+    "${CMAKE_CURRENT_SOURCE_DIR}/midi"
+    "${CMAKE_CURRENT_SOURCE_DIR}/notification"
+    "${CMAKE_CURRENT_SOURCE_DIR}/profile"
 )
+
 
 qt_add_qml_module(
     pianolexia
@@ -39,6 +45,15 @@ SOURCES
     "midi/MidiEngine.hpp"
     "midi/LibreMidiEngine.hpp"
     "midi/LibreMidiEngine.cpp"
+    "profile/ProfileManager.hpp"
+    "profile/ProfileManager.cpp"
+    "profile/Settings.hpp"
+    "profile/Settings.cpp"
+    "notification/Notification.hpp"
+    "notification/NotificationCenter.hpp"
+    "notification/NotificationCenter.cpp"
+    "notification/NotificationsModel.hpp"
+    "notification/NotificationsModel.cpp"
 RESOURCES
     "ui/images/game-tiles/chords.svg"
     "ui/images/game-tiles/ear-training.svg"

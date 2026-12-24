@@ -10,6 +10,16 @@ namespace pianolexia
 // Main application class.
 // Also, interop entry point for the QML API.
 
+namespace profile
+{
+class ProfileManager;
+}   // namespace profile
+
+namespace notification
+{
+class NotificationCenter;
+}
+
 class Pianolexia final : public QObject
 {
     Q_OBJECT
@@ -38,6 +48,8 @@ private:
     inline static Pianolexia* m_instance{ nullptr };
 
     midi::MidiEngine* m_midiEngine{ nullptr };
+    profile::ProfileManager* m_profileManager{ nullptr };
+    notification::NotificationCenter* m_notificationCenter{ nullptr };
 };
 
 }   // namespace pianolexia
