@@ -281,30 +281,39 @@ Item {
                                     ColorField {
                                         label: qsTr("Accent color")
                                     }
+
                                     ColorField {
                                         label: qsTr("Background color")
                                     }
+
                                     ColorField {
                                         label: qsTr("Card color")
                                     }
+
                                     ColorField {
                                         label: qsTr("Note color")
                                     }
+
                                     ColorField {
                                         label: qsTr("Current note color")
                                     }
+
                                     ColorField {
                                         label: qsTr("Hit color")
                                     }
+
                                     ColorField {
                                         label: qsTr("Wrong note color")
                                     }
+
                                     ColorField {
                                         label: qsTr("Cursor color")
                                     }
+
                                     ColorField {
                                         label: qsTr("Right hand")
                                     }
+
                                     ColorField {
                                         label: qsTr("Left hand")
                                     }
@@ -319,23 +328,62 @@ Item {
 
                                 title: qsTr("Cursor and staff")
 
-                                Field {
+                                SliderField {
                                     label: qsTr("Cursor opacity")
+                                    from: 0.05
+                                    to: 1
+                                    stepSize: 0.05
+                                    value: 0.35
+                                    decimals: 2
                                 }
-                                Field {
+
+                                SliderField {
                                     label: qsTr("Cursor width")
+                                    from: 1
+                                    to: 12
+                                    stepSize: 0.5
+                                    value: 3
+                                    decimals: 1
                                 }
-                                Field {
+
+                                SliderField {
                                     label: qsTr("Staff size")
+                                    from: 50
+                                    to: 100
+                                    stepSize: 5
+                                    value: 100
                                 }
-                                Field {
+
+                                SliderField {
                                     label: qsTr("Staff line width")
+                                    from: 0.6
+                                    to: 3
+                                    stepSize: 0.1
+                                    value: 1.3
+                                    decimals: 1
                                 }
                             }
                         }
                     }
                 }
             }
+        }
+    }
+
+    component SliderField: Field {
+        id: root
+
+        property alias snapMode: control.snapMode
+        property alias from: control.from
+        property alias to: control.to
+        property alias stepSize: control.stepSize
+        property alias value: control.value
+        property alias decimals: control.decimals
+
+        Slider {
+            id: control
+
+            Layout.fillWidth: true
         }
     }
 
@@ -380,7 +428,7 @@ Item {
         }
     }
 
-    component ColorField: RowLayout {
+    component ColorField: ColumnLayout {
         id: root
 
         property alias label: label.text
@@ -388,18 +436,19 @@ Item {
         Layout.fillWidth: true
         spacing: Theme.spacingS
 
-        Rectangle {
-            Layout.preferredHeight: 32
-            Layout.preferredWidth: 32
-            color: Theme.line
-            radius: 16
-        }
-
         FieldLabel {
             id: label
 
             Layout.fillWidth: true
             wrapMode: Text.WordWrap
+        }
+
+        Rectangle {
+            Layout.preferredHeight: 32
+            Layout.preferredWidth: 32
+            color: Theme.surface
+            border.color: Theme.borderMuted
+            radius: 16
         }
     }
 

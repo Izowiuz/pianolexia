@@ -26,6 +26,8 @@ QML_FILES
     "PianolexiaStyle/qml/Switch.qml"
     "PianolexiaStyle/qml/ScrollBar.qml"
     "PianolexiaStyle/qml/ScrollView.qml"
+    "PianolexiaStyle/qml/Slider.qml"
+    "PianolexiaStyle/qml/ToolTip.qml"
     "PianolexiaStyle/qml/ApplicationWindow.qml"
 IMPORTS
     QtQuick.Controls.Basic
