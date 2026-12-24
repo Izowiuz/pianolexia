@@ -11,13 +11,20 @@ T.ComboBox {
 
     bottomPadding: 7
     font.weight: Font.Medium
-    hoverEnabled: true
+    hoverEnabled: control.enabled
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset, implicitContentHeight + topPadding + bottomPadding, implicitIndicatorHeight + topPadding + bottomPadding)
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset, implicitContentWidth + leftPadding + rightPadding)
     leftPadding: 15
     rightPadding: 15 + indicator.width + spacing
     spacing: Theme.spacingS
     topPadding: 7
+    opacity: enabled ? 1 : Theme.disabledOpacity
+
+    Behavior on opacity {
+        NumberAnimation {
+            duration: Theme.durationM
+        }
+    }
 
     background: Surface {
         border.color: control.hovered || control.popup.visible ? Theme.borderStrong : Theme.borderMuted

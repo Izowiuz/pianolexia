@@ -69,6 +69,62 @@ Item {
         }
     }
 
+    ListModel {
+        id: keyboardSizeModel
+
+        ListElement {
+            name: qsTr("auto")
+        }
+
+        ListElement {
+            name: "49"
+        }
+
+        ListElement {
+            name: "61"
+        }
+
+        ListElement {
+            name: "76"
+        }
+
+        ListElement {
+            name: "88"
+        }
+    }
+
+    ListModel {
+        id: keyLabelsModel
+
+        ListElement {
+            name: qsTr("off")
+        }
+
+        ListElement {
+            name: qsTr("C only")
+        }
+
+        ListElement {
+            name: qsTr("on")
+        }
+    }
+
+    ListModel {
+        id: themeModel
+
+        ListElement {
+            name: qsTr("Light")
+        }
+
+        ListElement {
+            name: qsTr("Dark")
+        }
+
+        ListElement {
+            name: qsTr("System")
+        }
+    }
+
     ColumnLayout {
         spacing: Theme.spacingM
         width: Math.min(1200, parent.width - 2 * Theme.spacingL)
@@ -158,9 +214,9 @@ Item {
                                     model: languagesModel
                                 }
 
-                                ComboBoxField {
-                                    label: qsTr("Apply to")
-                                    model: gamesModel
+                                SegmentedField {
+                                    label: qsTr("Theme")
+                                    model: themeModel
                                 }
 
                                 ComboBoxField {
@@ -168,6 +224,11 @@ Item {
                                     model: Pianolexia.midi.inputs
                                     currentIndex: Pianolexia.midi.inputs.indexOf(Pianolexia.midi.selectedInput)
                                     onActivated: index => Pianolexia.midi.selectedInput = Pianolexia.midi.inputs[index]
+                                }
+
+                                ComboBoxField {
+                                    label: qsTr("Apply to")
+                                    model: gamesModel
                                 }
 
                                 ComboBoxField {
@@ -179,20 +240,27 @@ Item {
                                     label: qsTr("Wrong note sound")
                                 }
 
-                                Field {
+                                SwitchField {
+                                    id: osk
+
                                     label: qsTr("On-screen keyboard")
                                 }
-                                Field {
+
+                                ComboBoxField {
                                     label: qsTr("Keyboard size")
+                                    enabled: osk.checked
+                                    model: keyboardSizeModel
                                 }
-                                Field {
+
+                                SegmentedField {
                                     label: qsTr("Key labels")
+                                    enabled: osk.checked
+                                    model: keyLabelsModel
                                 }
-                                Field {
+
+                                SwitchField {
                                     label: qsTr("Keyboard sound")
-                                }
-                                Field {
-                                    label: qsTr("Theme")
+                                    enabled: osk.checked
                                 }
                             }
 
@@ -271,8 +339,22 @@ Item {
         }
     }
 
+    component SegmentedField: Field {
+        id: root
+
+        property alias model: control.model
+
+        SegmentedControl {
+            id: control
+
+            Layout.fillWidth: true
+        }
+    }
+
     component SwitchField: Field {
         id: root
+
+        property alias checked: control.checked
 
         Switch {
             id: control

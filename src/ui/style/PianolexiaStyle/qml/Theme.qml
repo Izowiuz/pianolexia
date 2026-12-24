@@ -51,4 +51,7 @@ QtObject {
     readonly property int durationL: 300
     readonly property int durationM: 150
     readonly property int durationS: 50
+
+    // Opacity.
+    readonly property real disabledOpacity: 0.4
 }

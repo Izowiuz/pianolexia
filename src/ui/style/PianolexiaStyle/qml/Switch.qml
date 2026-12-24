@@ -10,11 +10,18 @@ T.Switch {
     property string checkedText: qsTr("on")
     property string uncheckedText: qsTr("off")
 
-    hoverEnabled: true
+    hoverEnabled: control.enabled
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset, implicitContentHeight + topPadding + bottomPadding, implicitIndicatorHeight + topPadding + bottomPadding)
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset, implicitContentWidth + leftPadding + rightPadding)
     padding: 0
     spacing: Theme.spacingS
+    opacity: enabled ? 1 : Theme.disabledOpacity
+
+    Behavior on opacity {
+        NumberAnimation {
+            duration: Theme.durationM
+        }
+    }
 
     indicator: Rectangle {
         id: track

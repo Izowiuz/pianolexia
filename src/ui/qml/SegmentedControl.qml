@@ -16,6 +16,13 @@ Item {
 
     implicitHeight: 36
     implicitWidth: row.implicitWidth
+    opacity: enabled ? 1 : Theme.disabledOpacity
+
+    Behavior on opacity {
+        NumberAnimation {
+            duration: Theme.durationM
+        }
+    }
 
     Rectangle {
         anchors.fill: parent
@@ -27,68 +34,31 @@ Item {
             id: selection
 
             property real position: root.currentIndex
-            property real squeeze: 0
-            readonly property real squeezedSize: row.height * 0.6
             readonly property int fromIndex: Math.max(0, Math.min(Math.floor(position), repeater.count - 2))
             readonly property Item fromSegment: repeater.count > 0 ? repeater.itemAt(fromIndex) : null
             readonly property Item toSegment: repeater.count > 1 ? repeater.itemAt(fromIndex + 1) : fromSegment
             readonly property real fraction: position - fromIndex
-            readonly property real segmentX: fromSegment ? fromSegment.x + (toSegment.x - fromSegment.x) * fraction : 0
-            readonly property real segmentWidth: fromSegment ? fromSegment.width + (toSegment.width - fromSegment.width) * fraction : 0
 
             anchors.verticalCenter: parent.verticalCenter
-            height: row.height + (squeezedSize - row.height) * squeeze
-            width: segmentWidth + (squeezedSize - segmentWidth) * squeeze
-            x: row.x + segmentX + (segmentWidth - width) / 2
+            height: row.height
+            width: fromSegment ? fromSegment.width + (toSegment.width - fromSegment.width) * fraction : 0
+            x: row.x + (fromSegment ? fromSegment.x + (toSegment.x - fromSegment.x) * fraction : 0)
 
             radius: height / 2
             surfaceColor: Theme.surface
             gradient: null
-            border.color: hover?.hovered ? Theme.borderStrong : Theme.borderMuted
+            border.color: hover.hovered ? Theme.borderStrong : Theme.borderMuted
 
             HoverHandler {
                 id: hover
+
+                enabled: root.enabled
             }
 
             Behavior on position {
-                id: move
-
-                SequentialAnimation {
-                    ParallelAnimation {
-                        NumberAnimation {
-                            target: selection
-                            property: "position"
-                            to: (selection.position + move.targetValue) / 2
-                            duration: Theme.durationL
-                            easing.type: Easing.InCubic
-                        }
-
-                        NumberAnimation {
-                            target: selection
-                            property: "squeeze"
-                            to: 1
-                            duration: Theme.durationL
-                            easing.type: Easing.InCubic
-                        }
-                    }
-
-                    ParallelAnimation {
-                        NumberAnimation {
-                            target: selection
-                            property: "position"
-                            to: move.targetValue
-                            duration: Theme.durationL
-                            easing.type: Easing.OutBack
-                        }
-
-                        NumberAnimation {
-                            target: selection
-                            property: "squeeze"
-                            to: 0
-                            duration: Theme.durationL
-                            easing.type: Easing.OutBack
-                        }
-                    }
+                NumberAnimation {
+                    duration: Theme.durationL
+                    easing.type: Easing.OutBack
                 }
             }
         }

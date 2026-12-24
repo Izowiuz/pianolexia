@@ -12,12 +12,19 @@ T.Button {
 
     bottomPadding: 7
     font.weight: Font.Medium
-    hoverEnabled: true
+    hoverEnabled: control.enabled
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset, implicitContentHeight + topPadding + bottomPadding)
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset, implicitContentWidth + leftPadding + rightPadding)
     leftPadding: 15
     rightPadding: 15
     topPadding: 7
+    opacity: enabled ? 1 : Theme.disabledOpacity
+
+    Behavior on opacity {
+        NumberAnimation {
+            duration: Theme.durationM
+        }
+    }
 
     background: Surface {
         border.color: control.checked ? Theme.accent : control.hovered ? Theme.borderStrong : Theme.borderMuted

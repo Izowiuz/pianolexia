@@ -24,6 +24,8 @@ QML_FILES
     "PianolexiaStyle/qml/ComboBox.qml"
     "PianolexiaStyle/qml/ItemDelegate.qml"
     "PianolexiaStyle/qml/Switch.qml"
+    "PianolexiaStyle/qml/ScrollBar.qml"
+    "PianolexiaStyle/qml/ScrollView.qml"
     "PianolexiaStyle/qml/ApplicationWindow.qml"
 IMPORTS
     QtQuick.Controls.Basic

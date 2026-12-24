@@ -8,12 +8,19 @@ T.ItemDelegate {
     id: control
 
     bottomPadding: 7
-    hoverEnabled: true
+    hoverEnabled: control.enabled
     implicitHeight: Math.max(implicitBackgroundHeight + topInset + bottomInset, implicitContentHeight + topPadding + bottomPadding)
     implicitWidth: Math.max(implicitBackgroundWidth + leftInset + rightInset, implicitContentWidth + leftPadding + rightPadding)
     leftPadding: 11
     rightPadding: 11
     topPadding: 7
+    opacity: enabled ? 1 : Theme.disabledOpacity
+
+    Behavior on opacity {
+        NumberAnimation {
+            duration: Theme.durationM
+        }
+    }
 
     background: Rectangle {
         color: control.down ? Theme.borderMuted : control.highlighted || control.hovered ? Theme.background : Qt.alpha(Theme.background, 0)

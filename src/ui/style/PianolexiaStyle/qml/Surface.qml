@@ -43,7 +43,7 @@ Item {
 
     LightReceiver {
         anchors.fill: parent
-        opacity: !root.lightOnHoverOnly || hover.hovered ? 1 : 0
+        opacity: root.enabled && (!root.lightOnHoverOnly || hover.hovered) ? 1 : 0
         source: background
 
         Behavior on opacity {
