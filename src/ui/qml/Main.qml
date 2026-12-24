@@ -71,35 +71,6 @@ ApplicationWindow {
         Light.lightField = lightField;
     }
 
-    ColumnLayout {
-        anchors {
-            top: parent.top
-            left: parent.left
-            margins: 40
-        }
-
-        Button {
-            text: "ERROR"
-            onReleased: {
-                Pianolexia.notificationCenter.notificationsModel.prepend(Notification.Error, "Lalala >:[");
-            }
-        }
-
-        Button {
-            text: "WARNING"
-            onReleased: {
-                Pianolexia.notificationCenter.notificationsModel.prepend(Notification.Warning, "Lalala >:|");
-            }
-        }
-
-        Button {
-            text: "INFO"
-            onReleased: {
-                Pianolexia.notificationCenter.notificationsModel.prepend(Notification.Info, "Lalala :]");
-            }
-        }
-    }
-
     Notifications {
         anchors {
             right: parent.right
