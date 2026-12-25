@@ -31,7 +31,7 @@ Pane {
         RectangularShadow {
             anchors.fill: card
             blur: hover.hovered ? 50 : 30
-            color: hover.hovered ? Qt.alpha(root.tileColor, 0.28) : Qt.rgba(20 / 255, 30 / 255, 45 / 255, 0.08)
+            color: hover.hovered ? Qt.alpha(root.tileColor, 0.28) : Theme.dark ? Qt.rgba(0, 0, 0, 0.35) : Qt.rgba(20 / 255, 30 / 255, 45 / 255, 0.08)
             offset.y: hover.hovered ? 22 : 10
             radius: card.radius
 

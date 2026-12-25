@@ -194,7 +194,7 @@ Item {
             }
 
             Text {
-                color: Qt.darker(root.severityColor(root.latestSeverity), 1.6)
+                color: Theme.dark ? Qt.lighter(root.severityColor(root.latestSeverity), 1.3) : Qt.darker(root.severityColor(root.latestSeverity), 1.6)
                 text: "\u2715"
                 visible: !root.hinting
 
