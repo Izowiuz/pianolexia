@@ -47,7 +47,7 @@ Item {
             radius: height / 2
             surfaceColor: Theme.surface
             gradient: null
-            border.color: hover.hovered ? Theme.borderStrong : Theme.borderMuted
+            border.color: Theme.borderMuted
 
             HoverHandler {
                 id: hover

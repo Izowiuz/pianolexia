@@ -8,7 +8,7 @@ Item {
 
     required property color surfaceColor
     property bool lightOnHoverOnly: false
-    property bool lightOnBorderOnly: false
+    property bool lightOnBorderOnly: true
     property alias radius: background.radius
     property alias border: background.border
     property alias topLeftRadius: background.topLeftRadius
@@ -58,6 +58,7 @@ Item {
         anchors.fill: parent
         opacity: root.enabled && (!root.lightOnHoverOnly || hover.hovered) ? 1 : 0
         source: root.lightOnBorderOnly ? ring : background
+        lightColor: Theme.amberLightColor
 
         Behavior on opacity {
             NumberAnimation {

@@ -39,6 +39,7 @@ Pane {
                     duration: 300
                 }
             }
+
             Behavior on color {
                 ColorAnimation {
                     duration: 300
@@ -87,7 +88,7 @@ Pane {
             Layout.preferredHeight: 150
             topLeftRadius: Theme.radius
             topRightRadius: Theme.radius
-
+            lightOnBorderOnly: false
             surfaceColor: root.tileColor
 
             transform: [

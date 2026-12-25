@@ -27,8 +27,9 @@ T.Button {
     }
 
     background: Surface {
-        border.color: control.checked ? Theme.accent : control.hovered ? Theme.borderStrong : Theme.borderMuted
-        lightOnHoverOnly: true
+        border.color: control.checked ? Theme.accent : Theme.borderMuted
+        lightColor: Theme.amberLightColor
+        lightOnBorderOnly: true
         surfaceColor: control.checked ? Theme.accent : Theme.surface
         radius: height / 2
         gradient: null

@@ -105,7 +105,7 @@ Item {
 
         anchors.bottom: parent.bottom
         anchors.right: parent.right
-        border.color: root.expanded ? root.severityColor(root.latestSeverity) : hover.hovered ? Theme.borderStrong : Theme.borderMuted
+        border.color: root.expanded ? root.severityColor(root.latestSeverity) : Theme.borderMuted
         gradient: null
         height: root.pillHeight
         lightOnBorderOnly: true

@@ -27,7 +27,7 @@ T.ComboBox {
     }
 
     background: Surface {
-        border.color: control.hovered || control.popup.visible ? Theme.borderStrong : Theme.borderMuted
+        border.color: Theme.borderMuted
         lightOnHoverOnly: true
         surfaceColor: Theme.surface
         radius: height / 2

@@ -53,7 +53,7 @@ T.Slider {
     }
 
     handle: Surface {
-        border.color: control.hovered || control.pressed ? Theme.borderStrong : Theme.borderMuted
+        border.color: Theme.borderMuted
         gradient: null
         implicitHeight: 24
         implicitWidth: 24

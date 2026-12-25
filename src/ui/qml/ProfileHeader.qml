@@ -21,7 +21,7 @@ RowLayout {
 
         Layout.preferredHeight: root.pillHeight
         Layout.preferredWidth: greeting.implicitWidth + 2 * root.pillPadding
-        border.color: profiles.visible || greetingHover.hovered ? Theme.borderStrong : Theme.borderMuted
+        border.color: Theme.borderMuted
         gradient: null
         lightOnBorderOnly: true
         radius: height / 2
@@ -135,7 +135,7 @@ RowLayout {
 
         Layout.preferredHeight: root.pillHeight
         Layout.preferredWidth: creator.visible ? root.creatorWidth : root.pillHeight
-        border.color: creator.visible || pillHover.hovered ? Theme.borderStrong : Theme.borderMuted
+        border.color: Theme.borderMuted
         gradient: null
         lightOnBorderOnly: true
         radius: height / 2

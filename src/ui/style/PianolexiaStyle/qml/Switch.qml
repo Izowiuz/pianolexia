@@ -61,7 +61,7 @@ T.Switch {
 
             property real segment: control.checked ? 0 : 1
 
-            border.color: control.hovered ? Theme.borderStrong : Theme.borderMuted
+            border.color: Theme.borderMuted
             gradient: null
             height: track.height - 2 * track.inset
             radius: height / 2

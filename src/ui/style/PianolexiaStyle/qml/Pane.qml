@@ -11,7 +11,7 @@ T.Pane {
     padding: Theme.paddingM
 
     background: Surface {
-        border.color: control.hovered ? Theme.border : Theme.borderMuted
+        border.color: Theme.borderMuted
         surfaceColor: Theme.surfaceMuted
         radius: Theme.radius
         gradient: null
