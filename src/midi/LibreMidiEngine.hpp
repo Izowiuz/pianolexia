@@ -1,5 +1,6 @@
 #pragma once
 
+#include <expected>
 #include <libremidi/libremidi.hpp>
 #include <memory>
 #include <optional>
@@ -26,6 +27,7 @@ public:
 
     // MidiEngine interface --->
 
+    std::expected<void, QString> initialize() override;
     QStringList inputs() const override;
     QString selectedInput() const override;
     void setInput(QString const& name) override;

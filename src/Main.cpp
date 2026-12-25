@@ -21,7 +21,7 @@ int main(int argc, char* argv[])
     // Application setup.
     QGuiApplication::setApplicationName("Pianolexia");
     QGuiApplication::setApplicationVersion(QString::fromUtf8(pianolexia::version::string));
-    QGuiApplication::setOrganizationName("Pianolexia");
+    QGuiApplication::setOrganizationName("impulse9studio");
 
     // I want my scrolls snappy.
     QGuiApplication::styleHints()->setWheelScrollLines(3);
@@ -46,7 +46,7 @@ int main(int argc, char* argv[])
     qCInfo(pianolexia::lcApp()).noquote() << QGuiApplication::applicationName() << "version"
                                           << pianolexia::version::string << "says hello.";
 
-    // Qt setup.
+    // Qt and Pianolexia setup.
     QGuiApplication app(argc, argv);
     pianolexia::Pianolexia pianolexia(&app);
     QQmlApplicationEngine engine;
@@ -58,7 +58,12 @@ int main(int argc, char* argv[])
         [] { QCoreApplication::exit(-1); },
         Qt::QueuedConnection);
 
-    engine.loadFromModule("Pianolexia", "Main");
+    if (auto initializationResult = pianolexia.initialize(); !initializationResult) {
+        engine.setInitialProperties({ { "message", initializationResult.error() } });
+        engine.loadFromModule("Pianolexia", "StartupError");
+    } else {
+        engine.loadFromModule("Pianolexia", "Main");
+    }
 
     return app.exec();
 }

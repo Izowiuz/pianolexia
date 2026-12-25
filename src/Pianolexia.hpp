@@ -1,6 +1,8 @@
 #pragma once
 
+#include <QDir>
 #include <QQmlEngine>
+#include <expected>
 
 #include "midi/MidiEngine.hpp"
 #include "notification/NotificationCenter.hpp"
@@ -40,6 +42,9 @@ public:
         return m_instance;
     }
 
+    // Initializes Pianolexia and its modules. Can potentially fail with reason returned.
+    std::expected<void, QString> initialize() const;
+
     // Q_PROPERTY getters --->
 
     midi::MidiEngine* midiEngine() const;
@@ -52,7 +57,7 @@ public:
 
 private:
     inline static Pianolexia* m_instance{ nullptr };
-
+    QDir m_applicationDataDirectory;
     midi::MidiEngine* m_midiEngine{ nullptr };
     profile::ProfileManager* m_profileManager{ nullptr };
     notification::NotificationCenter* m_notificationCenter{ nullptr };

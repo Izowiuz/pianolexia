@@ -8,6 +8,10 @@ namespace pianolexia::midi
 LibreMidiEngine::LibreMidiEngine(QObject* parent)
     : MidiEngine{ parent }
 {
+}
+
+std::expected<void, QString> LibreMidiEngine::initialize()
+{
     m_midiObserver = std::make_unique<libremidi::observer>(libremidi::observer_configuration{
         .on_error =
             [this](std::string_view const text, auto const& sourceLocation) {
@@ -57,6 +61,8 @@ LibreMidiEngine::LibreMidiEngine(QObject* parent)
             &LibreMidiEngine::selectedInputChanged,
             this,
             &LibreMidiEngine::onSelectedInputChanged);
+
+    return {};
 }
 
 QStringList LibreMidiEngine::inputs() const

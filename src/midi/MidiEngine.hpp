@@ -2,6 +2,7 @@
 
 #include <QObject>
 #include <QtQml/qqmlregistration.h>
+#include <expected>
 
 namespace pianolexia::midi
 {
@@ -25,6 +26,9 @@ public:
     using QObject::QObject;
 
     ~MidiEngine() override = default;
+
+    // Initializes MIDI engine. Can fail with reason returned.
+    virtual std::expected<void, QString> initialize() = 0;
 
     // List of available MIDI inputs.
     virtual QStringList inputs() const = 0;

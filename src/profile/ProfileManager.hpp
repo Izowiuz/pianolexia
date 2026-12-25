@@ -1,7 +1,9 @@
 #pragma once
 
+#include <QDir>
 #include <QObject>
 #include <QtQml/qqmlregistration.h>
+#include <expected>
 
 namespace pianolexia::profile
 {
@@ -16,10 +18,14 @@ class ProfileManager final : public QObject
     QML_UNCREATABLE("Owned by Pianolexia C++ side")
 
 public:
-    explicit ProfileManager(QObject* parent);
+    explicit ProfileManager(QDir const& applicationDataDirectory, QObject* parent);
+
+    // Initializes ProfileManager. Can potentially fail with reason returned.
+    std::expected<void, QString> initialize() const;
 
 private:
-    Settings* m_settings{ nullptr };
+    QDir m_applicationDataDirectory;
+    Settings* m_profileSettings{ nullptr };
 };
 
 }   // namespace pianolexia::profile

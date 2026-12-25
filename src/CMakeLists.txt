@@ -38,6 +38,7 @@ QML_FILES
     "ui/qml/SegmentedControl.qml"
     "ui/qml/MainBackground.qml"
     "ui/qml/Notifications.qml"
+    "ui/qml/StartupError.qml"
 SOURCES
     "Pianolexia.hpp"
     "Pianolexia.cpp"
