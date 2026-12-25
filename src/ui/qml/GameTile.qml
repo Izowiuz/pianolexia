@@ -17,12 +17,13 @@ Pane {
     readonly property real tiltY: hover.hovered ? (hover.point.position.x / width - 0.5) * 2 * maxTilt : 0
     required property string title
     required property url icon
+    readonly property bool covering: card.progress > 0
 
     signal activated
 
     padding: 1
     scale: hover.hovered ? 1.02 : 1.0
-    z: card.wasActivated ? 1 : 0
+    z: covering ? 1 : 0
 
     background: Item {
         id: background
@@ -88,6 +89,7 @@ Pane {
             Layout.preferredHeight: 150
             topLeftRadius: Theme.radius
             topRightRadius: Theme.radius
+            lightColor: "#ffffff"
             lightOnBorderOnly: false
             surfaceColor: root.tileColor
 

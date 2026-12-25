@@ -8,6 +8,8 @@ import PianolexiaStyle
 Item {
     id: root
 
+    property bool covering: false
+
     signal settingsRequested
 
     ListModel {
@@ -81,7 +83,7 @@ Item {
             alignItems: FlexboxLayout.AlignCenter
             gap: Theme.spacingM
             wrap: FlexboxLayout.Wrap
-            z: grid.z + 1
+            z: root.covering ? grid.z - 1 : grid.z + 1
 
             Logo {
                 Layout.minimumWidth: implicitWidth
@@ -129,6 +131,8 @@ Item {
             delegate: GameTile {
                 height: grid.cellHeight - Theme.spacingL
                 width: grid.cellWidth - Theme.spacingL
+
+                onCoveringChanged: root.covering = covering
             }
         }
     }
