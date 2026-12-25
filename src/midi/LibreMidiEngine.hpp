@@ -45,7 +45,7 @@ private:
     // LibreMidi handlers --->
 
     void onError(QString const& errorText, std::source_location const& sourceLocation);
-    void onWarning(QString const& errorText, std::source_location const& sourceLocation);
+    void onWarning(QString const& warningText, std::source_location const& sourceLocation);
     void onInputAdded(libremidi::input_port const& port);
     void onInputRemoved(libremidi::input_port const& port);
     void onMidiMessage(libremidi::message&& message);

@@ -4,6 +4,8 @@
 #include <QtQml/qqmlregistration.h>
 #include <expected>
 
+#include "notification/Notification.hpp"
+
 namespace pianolexia::midi
 {
 
@@ -60,6 +62,9 @@ signals:
 
     // Control change (CC stuff, non-note events).
     void control(int cc, int value, qint64 timeNs);
+
+    // Emitted when the MIDI engine requests a notification to be shown.
+    void notificationRequested(pianolexia::notification::Notification const& notification);
 };
 
 }   // namespace pianolexia::midi

@@ -61,6 +61,9 @@ private:
     midi::MidiEngine* m_midiEngine{ nullptr };
     profile::ProfileManager* m_profileManager{ nullptr };
     notification::NotificationCenter* m_notificationCenter{ nullptr };
+
+    // Handles notification request
+    void handleNotificationRequest(notification::Notification const& notification) const;
 };
 
 }   // namespace pianolexia

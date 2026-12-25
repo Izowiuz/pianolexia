@@ -49,19 +49,25 @@ int NotificationsModel::unseenCount() const
     return m_unseenCount;
 }
 
-void NotificationsModel::prepend(Severity const severity, QString const& message)
+void NotificationsModel::prepend(Notification const& notification)
 {
-    qCInfo(lcNotification()) << "Got new notification with severity:" << severity
-                             << "and message:" << message;
+    qCInfo(lcNotification()) << "Got new notification with severity:" << notification.severity
+                             << "and message:" << notification.message;
 
     beginInsertRows(QModelIndex(), 0, 0);
 
-    m_notifications.prepend({ .severity = severity, .message = message });
+    m_notifications.prepend(notification);
 
     endInsertRows();
 
     m_unseenCount += 1;
     emit unseenCountChanged(m_unseenCount);
+}
+
+void NotificationsModel::prepend(Severity const severity, QString const& message)
+{
+    Notification const notification(severity, message);
+    prepend(notification);
 }
 
 void NotificationsModel::clear()

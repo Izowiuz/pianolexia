@@ -18,7 +18,7 @@ Item {
     property string latestMessage
     property int latestSeverity: Notification.Info
     readonly property real pillHeight: 60
-    readonly property real maxPillWidth: 360
+    readonly property real maxPillWidth: Window.width * 0.6
     property bool hasUnseen: false
     property int highestUnseenSeverity: Notification.Info
     readonly property bool hinting: hover.hovered && !root.expanded && !root.hasUnseen

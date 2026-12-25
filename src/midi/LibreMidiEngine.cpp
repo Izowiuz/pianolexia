@@ -102,15 +102,21 @@ bool LibreMidiEngine::connected() const
 
 void LibreMidiEngine::onError(QString const& errorText, std::source_location const& sourceLocation)
 {
-    // TODO: forward to user-facing, notification bus
     qCritical(lcMidi) << "libremidi error:" << errorText << "at:" << sourceLocation;
+
+    emit notificationRequested(
+        { .severity = notification::Severity::Error,
+          .message = tr("The MIDI system has an error: %1").arg(errorText) });
 }
 
-void LibreMidiEngine::onWarning(QString const& errorText,
+void LibreMidiEngine::onWarning(QString const& warningText,
                                 std::source_location const& sourceLocation)
 {
-    // TODO: forward to user-facing, notification bus
-    qCWarning(lcMidi) << "libremidi warning:" << errorText << "at:" << sourceLocation;
+    qCWarning(lcMidi) << "libremidi warning:" << warningText << "at:" << sourceLocation;
+
+    emit notificationRequested(
+        { .severity = notification::Severity::Warning,
+          .message = tr("The MIDI system has a warning: %1").arg(warningText) });
 }
 
 void LibreMidiEngine::onInputAdded(libremidi::input_port const& port)
@@ -126,13 +132,16 @@ void LibreMidiEngine::onInputAdded(libremidi::input_port const& port)
     if (port.port_name == m_selectedInput.toStdString() && !m_midiInput->is_port_open()) {
         if (tryToOpenMidiPort(port)) {
             emit connectedChanged();
+
+            emit notificationRequested(
+                { .severity = notification::Severity::Info,
+                  .message = tr("The MIDI input: %1 is connected.").arg(m_selectedInput) });
         }
     }
 }
 
 void LibreMidiEngine::onInputRemoved(libremidi::input_port const& port)
 {
-    // TODO: forward to user-facing, notification bus
     qCInfo(lcMidi) << "MIDI input removed:" << port.port_name;
 
     std::erase_if(m_inputs,
@@ -142,6 +151,10 @@ void LibreMidiEngine::onInputRemoved(libremidi::input_port const& port)
 
     // Input closed. Let's see if it is currently the one requested and if so, try to close it.
     if (port.port_name == m_selectedInput.toStdString() && m_midiInput->is_port_open()) {
+        emit notificationRequested(
+            { .severity = notification::Severity::Warning,
+              .message = tr("The MIDI input: %1 is disconnected.").arg(m_selectedInput) });
+
         if (tryToCloseMidiPort()) {
             emit connectedChanged();
         }
@@ -179,8 +192,11 @@ void LibreMidiEngine::onSelectedInputChanged()
 bool LibreMidiEngine::tryToOpenMidiPort(libremidi::input_port const& port)
 {
     if (auto const err = m_midiInput->open_port(port); err != stdx::error{}) {
-        // TODO: forward to user-facing, notification bus
         qCWarning(lcMidi) << "libremidi::open_port failed:" << QUtf8StringView(err.message());
+
+        emit notificationRequested({ .severity = notification::Severity::Error,
+                                     .message = tr("Pianolexia cannot open the MIDI input: %1.")
+                                                    .arg(QString::fromStdString(port.port_name)) });
 
         return false;
     }

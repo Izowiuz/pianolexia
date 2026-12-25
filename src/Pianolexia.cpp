@@ -4,6 +4,7 @@
 #include <QGuiApplication>
 #include <QStandardPaths>
 
+#include "Logging.hpp"
 #include "midi/LibreMidiEngine.hpp"
 #include "notification/NotificationCenter.hpp"
 #include "profile/ProfileManager.hpp"
@@ -20,6 +21,18 @@ Pianolexia::Pianolexia(QObject* parent)
     , m_notificationCenter{ new notification::NotificationCenter{ this } }
 {
     m_instance = this;
+
+    qCInfo(lcApp()) << "Data directory:" << m_applicationDataDirectory.absolutePath();
+
+    connect(m_midiEngine,
+            &midi::MidiEngine::notificationRequested,
+            this,
+            &Pianolexia::handleNotificationRequest);
+
+    connect(m_profileManager,
+            &profile::ProfileManager::notificationRequested,
+            this,
+            &Pianolexia::handleNotificationRequest);
 }
 
 std::expected<void, QString> Pianolexia::initialize() const
@@ -50,6 +63,11 @@ notification::NotificationCenter* Pianolexia::notificationCenter() const
 void Pianolexia::copyToClipboard(QString const& text) const
 {
     QGuiApplication::clipboard()->setText(text);
+}
+
+void Pianolexia::handleNotificationRequest(notification::Notification const& notification) const
+{
+    m_notificationCenter->notificationsModel()->prepend(notification);
 }
 
 }   // namespace pianolexia

@@ -40,6 +40,9 @@ public:
     // Q_PROPERTY getters <---
 
     // Prepends a single notification to the model.
+    void prepend(Notification const& notification);
+
+    // Prepends a single notification to the model, QML version.
     Q_INVOKABLE void prepend(Severity severity, QString const& text);
 
     // Clears model.
