@@ -9,6 +9,8 @@
 namespace pianolexia::profile
 {
 
+// Model containing all profiles data.
+
 class ProfilesModel final : public QAbstractListModel
 {
     Q_OBJECT
@@ -32,11 +34,14 @@ public:
 
     // QAbstractListModel interface <---
 
-    // Replaces all profiles, e.g. after scanning the profiles folder.
+    // Replaces all profiles, e.g. after scanning the profiles' folder.
     void reset(QList<ProfileParameters> profiles);
 
     // Appends a single profile to the model.
     void append(ProfileParameters const& profile);
+
+    // Checks if profile with given name exists.
+    bool profileExists(QString const& profileName) const;
 
 private:
     QList<ProfileParameters> m_profiles;

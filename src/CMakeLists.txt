@@ -39,6 +39,7 @@ QML_FILES
     "ui/qml/MainBackground.qml"
     "ui/qml/Notifications.qml"
     "ui/qml/StartupError.qml"
+    "ui/qml/ProfileHeader.qml"
 SOURCES
     "Pianolexia.hpp"
     "Pianolexia.cpp"

@@ -6,17 +6,13 @@
 
 #include "midi/MidiEngine.hpp"
 #include "notification/NotificationCenter.hpp"
+#include "profile/ProfileManager.hpp"
 
 namespace pianolexia
 {
 
 // Main application class.
 // Also, interop entry point for the QML API.
-
-namespace profile
-{
-class ProfileManager;
-}   // namespace profile
 
 class Pianolexia final : public QObject
 {
@@ -25,6 +21,7 @@ class Pianolexia final : public QObject
     QML_SINGLETON
     Q_DISABLE_COPY_MOVE(Pianolexia)
     Q_PROPERTY(pianolexia::midi::MidiEngine* midiEngine READ midiEngine CONSTANT)
+    Q_PROPERTY(pianolexia::profile::ProfileManager* profileManager READ profileManager CONSTANT)
     Q_PROPERTY(pianolexia::notification::NotificationCenter* notificationCenter READ
                    notificationCenter CONSTANT)
 
@@ -48,6 +45,7 @@ public:
     // Q_PROPERTY getters --->
 
     midi::MidiEngine* midiEngine() const;
+    profile::ProfileManager* profileManager() const;
     notification::NotificationCenter* notificationCenter() const;
 
     // Q_PROPERTY getters <---

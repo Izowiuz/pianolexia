@@ -1,6 +1,9 @@
 #include "ProfilesModel.hpp"
 
+#include <algorithm>
 #include <utility>
+
+#include "Logging.hpp"
 
 namespace pianolexia::profile
 {
@@ -55,6 +58,11 @@ void ProfilesModel::append(ProfileParameters const& profile)
     m_profiles.append(profile);
 
     endInsertRows();
+}
+
+bool ProfilesModel::profileExists(QString const& profileName) const
+{
+    return std::ranges::contains(m_profiles, profileName, &ProfileParameters::name);
 }
 
 }   // namespace pianolexia::profile

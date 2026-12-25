@@ -6,8 +6,6 @@
 
 #include "Logging.hpp"
 #include "midi/LibreMidiEngine.hpp"
-#include "notification/NotificationCenter.hpp"
-#include "profile/ProfileManager.hpp"
 
 namespace pianolexia
 {
@@ -53,6 +51,11 @@ std::expected<void, QString> Pianolexia::initialize() const
 midi::MidiEngine* Pianolexia::midiEngine() const
 {
     return m_midiEngine;
+}
+
+profile::ProfileManager* Pianolexia::profileManager() const
+{
+    return m_profileManager;
 }
 
 notification::NotificationCenter* Pianolexia::notificationCenter() const

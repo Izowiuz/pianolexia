@@ -74,21 +74,43 @@ Item {
             top: parent.top
         }
 
-        RowLayout {
+        FlexboxLayout {
+            Layout.fillHeight: false
+            Layout.fillWidth: true
+            Layout.preferredHeight: childrenRect.height
+            alignItems: FlexboxLayout.AlignCenter
+            gap: Theme.spacingM
+            wrap: FlexboxLayout.Wrap
             z: grid.z + 1
 
             Logo {
-                Layout.fillWidth: true
+                Layout.minimumWidth: implicitWidth
                 text: "Pianolexia"
             }
-            Button {
-                text: qsTr("Statistics")
-            }
-            Button {
-                text: qsTr("Settings")
 
-                onReleased: {
-                    root.settingsRequested();
+            Item {
+                Layout.fillWidth: true
+            }
+
+            ProfileHeader {
+                Layout.alignment: Qt.AlignHCenter
+            }
+
+            Item {
+                Layout.fillWidth: true
+            }
+
+            RowLayout {
+                Button {
+                    text: qsTr("Statistics")
+                }
+
+                Button {
+                    text: qsTr("Settings")
+
+                    onReleased: {
+                        root.settingsRequested();
+                    }
                 }
             }
         }

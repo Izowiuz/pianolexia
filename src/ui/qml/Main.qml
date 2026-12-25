@@ -6,6 +6,8 @@ import PianolexiaStyle
 import Pianolexia
 
 ApplicationWindow {
+    id: root
+
     height: 720
     title: "Pianolexia"
     visible: true
