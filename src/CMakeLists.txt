@@ -21,8 +21,8 @@ target_include_directories(
     "${CMAKE_CURRENT_SOURCE_DIR}/midi"
     "${CMAKE_CURRENT_SOURCE_DIR}/notification"
     "${CMAKE_CURRENT_SOURCE_DIR}/profile"
+    "${CMAKE_CURRENT_SOURCE_DIR}/notation"
 )
-
 
 qt_add_qml_module(
     pianolexia
@@ -60,6 +60,13 @@ SOURCES
     "notification/NotificationCenter.cpp"
     "notification/NotificationsModel.hpp"
     "notification/NotificationsModel.cpp"
+    "notation/MusicalStaff.hpp"
+    "notation/MusicalStaff.cpp"
+    "notation/nodes/StaffState.hpp"
+    "notation/nodes/StaffNode.hpp"
+    "notation/nodes/StaffNode.cpp"
+    "notation/nodes/StaffLinesNode.hpp"
+    "notation/nodes/StaffLinesNode.cpp"
 RESOURCES
     "ui/images/game-tiles/chords.svg"
     "ui/images/game-tiles/ear-training.svg"

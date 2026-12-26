@@ -8,10 +8,10 @@ import Pianolexia
 ApplicationWindow {
     id: root
 
-    height: 720
     title: "Pianolexia"
+    width: 1480
+    height: 870
     visible: true
-    width: 1280
 
     background: MainBackground {}
 

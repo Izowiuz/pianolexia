@@ -187,11 +187,9 @@ Item {
                                     }
                                 }
 
-                                Rectangle {
+                                MusicalStaff {
                                     Layout.fillWidth: true
                                     Layout.preferredHeight: 160
-                                    color: "black"
-                                    radius: Theme.radius
                                 }
                             }
                         }
