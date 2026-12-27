@@ -15,7 +15,7 @@ public:
     StaffLinesNode();
 
     // Updates StaffLinesNode according to the specified parameters.
-    void apply(StaffParameters const& parameters, StateChanges stateChanges);
+    void apply(SystemData const& parameters, StateChanges stateChanges);
 };
 
 }   // namespace pianolexia::notation

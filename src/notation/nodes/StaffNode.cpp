@@ -12,7 +12,7 @@ StaffNode::StaffNode()
     appendChildNode(m_staffLines);
 }
 
-void StaffNode::apply(StaffParameters const& parameters, StateChanges const stateChanges) const
+void StaffNode::apply(SystemData const& parameters, StateChanges const stateChanges) const
 {
     // Update staff lines.
     m_staffLines->apply(parameters, stateChanges);

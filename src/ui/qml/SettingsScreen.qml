@@ -187,13 +187,14 @@ Item {
                                     }
                                 }
 
-                                MusicalStaff {
+                                MusicalSystem {
                                     Layout.fillWidth: true
-                                    Layout.preferredHeight: 160
+                                    Layout.preferredHeight: 240
 
                                     linesColor: Theme.text
                                     staffSpace: staffSpaceSlider.value
                                     linesThickness: staffLinesThicknessSlider.value
+                                    fontFamily: Theme.musicFontFamily
                                 }
                             }
                         }
@@ -353,7 +354,7 @@ Item {
                                 SliderField {
                                     id: staffSpaceSlider
 
-                                    label: qsTr("Staff space [px]")
+                                    label: qsTr("Staff space")
                                     from: 8
                                     to: 40
                                     stepSize: 1
@@ -363,10 +364,10 @@ Item {
                                 SliderField {
                                     id: staffLinesThicknessSlider
 
-                                    label: qsTr("Staff line thickness [px]")
-                                    from: 0.5
+                                    label: qsTr("Staff line thickness")
+                                    from: 1
                                     to: 4
-                                    stepSize: 0.5
+                                    stepSize: 1
                                     value: 2
                                     decimals: 1
                                 }

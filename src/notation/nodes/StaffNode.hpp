@@ -20,9 +20,10 @@ public:
     ~StaffNode() override = default;
 
     // Updates StaffNode according to the specified parameters.
-    void apply(StaffParameters const& parameters, StateChanges stateChanges) const;
+    void apply(SystemData const& parameters, StateChanges stateChanges) const;
 
 private:
+    // Staff lines of the staff.
     StaffLinesNode* m_staffLines{ nullptr };
 };
 

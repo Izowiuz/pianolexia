@@ -15,5 +15,11 @@ T.Pane {
         surfaceColor: Theme.surfaceMuted
         radius: Theme.radius
         gradient: null
+
+        Behavior on surfaceColor {
+            ColorAnimation {
+                duration: Theme.durationM
+            }
+        }
     }
 }

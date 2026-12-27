@@ -21,20 +21,21 @@ StaffLinesNode::StaffLinesNode()
     setFlags(OwnsGeometry | OwnsMaterial);
 }
 
-void StaffLinesNode::apply(StaffParameters const& parameters, StateChanges const stateChanges)
+void StaffLinesNode::apply(SystemData const& parameters, StateChanges const stateChanges)
 {
     // Geometry change.
     if (stateChanges.testFlag(StateChange::Geometry)) {
+        float const thickness = std::max(1.0F, std::round(parameters.linesThickness));
+
         float const left = 0;
         float const right = parameters.width;
-        float const top = parameters.height / 2 - 2 * parameters.staffSpace -
-                          parameters.linesThickness / 2;
-        float const bottom = parameters.height / 2 - 2 * parameters.staffSpace +
-                             parameters.linesThickness / 2;
+        float const top = std::round(parameters.height / 2 - 2 * parameters.staffSpace -
+                                     thickness / 2);
+        float const bottom = top + thickness;
 
         auto* v = geometry()->vertexDataAsPoint2D();
         for (std::size_t i = 0; i < 5; ++i) {
-            auto const offset = parameters.staffSpace * i;
+            auto const offset = std::round(parameters.staffSpace * i);
             auto const vertexPositionOffset = i * 6;
 
             v[0 + vertexPositionOffset].set(left, top + offset);

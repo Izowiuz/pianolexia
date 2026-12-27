@@ -37,6 +37,7 @@ Cpp11BracedListStyle: false
 
 IndentCaseLabels: false
 IndentAccessModifiers: false
+SeparateDefinitionBlocks: Always
 MaxEmptyLinesToKeep: 1
 NamespaceIndentation: None
 
