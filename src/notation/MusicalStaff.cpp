@@ -36,16 +36,15 @@ QSGNode* MusicalStaff::updatePaintNode(QSGNode* previousUpdateNode,
         // No node before. First update is running!
         node = new StaffNode;
 
-        // Clean state and, by extension, geometry was changed.
-        m_stateChange |= StateChange::Geometry;
+        m_stateChange |= StateChange::Geometry | StateChange::Appearance;
     }
 
     // Not a first update.
-
     if (m_stateChange) {
         node->apply({ .width = static_cast<float>(width()),
                       .height = static_cast<float>(height()),
-                      .staffSpace = static_cast<float>(m_staffSpace) },
+                      .staffSpace = static_cast<float>(m_staffSpace),
+                      .linesColor = m_linesColor },
                     m_stateChange);
 
         m_stateChange = {};
@@ -59,6 +58,11 @@ qreal MusicalStaff::staffSpace() const
     return m_staffSpace;
 }
 
+QColor MusicalStaff::linesColor() const
+{
+    return m_linesColor;
+}
+
 void MusicalStaff::setStaffSpace(qreal const staffSpace)
 {
     if (staffSpace != m_staffSpace) {
@@ -67,6 +71,17 @@ void MusicalStaff::setStaffSpace(qreal const staffSpace)
         update();
 
         emit staffSpaceChanged(m_staffSpace);
+    }
+}
+
+void MusicalStaff::setLinesColor(QColor const& color)
+{
+    if (color != m_linesColor) {
+        m_linesColor = color;
+        m_stateChange |= StateChange::Appearance;
+        update();
+
+        emit linesColorChanged(m_linesColor);
     }
 }
 

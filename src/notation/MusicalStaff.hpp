@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QColor>
 #include <QQuickItem>
 
 #include "nodes/StaffState.hpp"
@@ -16,6 +17,8 @@ class MusicalStaff : public QQuickItem
     QML_ELEMENT
     // Space between lines of the staff.
     Q_PROPERTY(qreal staffSpace READ staffSpace WRITE setStaffSpace NOTIFY staffSpaceChanged)
+    // Color of the staff lines.
+    Q_PROPERTY(QColor linesColor READ linesColor WRITE setLinesColor NOTIFY linesColorChanged)
 
 public:
     explicit MusicalStaff(QQuickItem* parent = nullptr);
@@ -33,12 +36,14 @@ protected:
     // Q_PROPERTY getters --->
 
     qreal staffSpace() const;
+    QColor linesColor() const;
 
     // Q_PROPERTY getters <---
 
     // Q_PROPERTY setters --->
 
     void setStaffSpace(qreal staffSpace);
+    void setLinesColor(QColor const& color);
 
     // Q_PROPERTY setters <---
 
@@ -46,6 +51,7 @@ signals:
     // Q_PROPERTY signals --->
 
     void staffSpaceChanged(qreal staffSpace);
+    void linesColorChanged(QColor linesColor);
 
     // Q_PROPERTY signals <---
 
@@ -55,6 +61,7 @@ private:
     // Q_PROPERTY members --->
 
     qreal m_staffSpace{ 30 };
+    QColor m_linesColor{ Qt::white };
 
     // Q_PROPERTY members <---
 };

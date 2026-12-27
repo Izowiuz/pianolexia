@@ -1,5 +1,6 @@
 #pragma once
 
+#include <QColor>
 #include <QFlags>
 
 namespace pianolexia::notation
@@ -15,6 +16,7 @@ struct StaffParameters {
     float width{ 0 };
     float height{ 0 };
     float staffSpace{ 0 };
+    QColor linesColor{ Qt::white };
 };
 
 }   // namespace pianolexia::notation

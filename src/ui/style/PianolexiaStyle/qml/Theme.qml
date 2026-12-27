@@ -5,9 +5,9 @@ pragma Singleton
 import QtQuick
 
 QtObject {
-    // Color scheme. Follows the system; the application can override it with
-    // Qt.styleHints.colorScheme.
-    readonly property bool dark: Qt.styleHints.colorScheme === Qt.ColorScheme.Dark
+    // Unknown = follow the system
+    property int colorScheme: Qt.ColorScheme.Unknown
+    readonly property bool dark: colorScheme === Qt.ColorScheme.Unknown ? Qt.styleHints.colorScheme === Qt.ColorScheme.Dark : colorScheme === Qt.ColorScheme.Dark
 
     // Colors.
     readonly property color accent: dark ? "#4277a0" : "#3b6e8f"

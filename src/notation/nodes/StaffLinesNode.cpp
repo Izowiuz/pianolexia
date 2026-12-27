@@ -23,6 +23,7 @@ StaffLinesNode::StaffLinesNode()
 
 void StaffLinesNode::apply(StaffParameters const& parameters, StateChanges const stateChanges)
 {
+    // Geometry change.
     if (stateChanges.testFlag(StateChange::Geometry)) {
         float const left = 0;
         float const right = parameters.width;
@@ -44,6 +45,13 @@ void StaffLinesNode::apply(StaffParameters const& parameters, StateChanges const
         }
 
         markDirty(DirtyGeometry);
+    }
+
+    // Appearance change.
+    if (stateChanges.testFlag(StateChange::Appearance)) {
+        static_cast<QSGFlatColorMaterial*>(material())->setColor(parameters.linesColor);
+
+        markDirty(DirtyMaterial);
     }
 }
 

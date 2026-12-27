@@ -113,15 +113,15 @@ Item {
         id: themeModel
 
         ListElement {
+            name: qsTr("System")
+        }
+
+        ListElement {
             name: qsTr("Light")
         }
 
         ListElement {
             name: qsTr("Dark")
-        }
-
-        ListElement {
-            name: qsTr("System")
         }
     }
 
@@ -190,6 +190,8 @@ Item {
                                 MusicalStaff {
                                     Layout.fillWidth: true
                                     Layout.preferredHeight: 160
+
+                                    linesColor: Theme.text
                                 }
                             }
                         }
@@ -215,6 +217,8 @@ Item {
                                 SegmentedField {
                                     label: qsTr("Theme")
                                     model: themeModel
+                                    currentIndex: Theme.colorScheme
+                                    onActivated: index => Theme.colorScheme = index
                                 }
 
                                 ComboBoxField {
@@ -389,11 +393,15 @@ Item {
         id: root
 
         property alias model: control.model
+        property alias currentIndex: control.currentIndex
+
+        signal activated(int index)
 
         SegmentedControl {
             id: control
 
             Layout.fillWidth: true
+            onActivated: index => root.activated(index)
         }
     }
 
