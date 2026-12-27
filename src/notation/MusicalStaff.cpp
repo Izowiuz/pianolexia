@@ -41,11 +41,15 @@ QSGNode* MusicalStaff::updatePaintNode(QSGNode* previousUpdateNode,
 
     // Not a first update.
     if (m_stateChange) {
-        node->apply({ .width = static_cast<float>(width()),
-                      .height = static_cast<float>(height()),
-                      .staffSpace = static_cast<float>(m_staffSpace),
-                      .linesColor = m_linesColor },
-                    m_stateChange);
+        node->apply(
+            {
+                .width = static_cast<float>(width()),
+                .height = static_cast<float>(height()),
+                .staffSpace = static_cast<float>(m_staffSpace),
+                .linesColor = m_linesColor,
+                .linesThickness = static_cast<float>(m_linesThickness),
+            },
+            m_stateChange);
 
         m_stateChange = {};
     }
@@ -61,6 +65,11 @@ qreal MusicalStaff::staffSpace() const
 QColor MusicalStaff::linesColor() const
 {
     return m_linesColor;
+}
+
+qreal MusicalStaff::linesThickness() const
+{
+    return m_linesThickness;
 }
 
 void MusicalStaff::setStaffSpace(qreal const staffSpace)
@@ -82,6 +91,17 @@ void MusicalStaff::setLinesColor(QColor const& color)
         update();
 
         emit linesColorChanged(m_linesColor);
+    }
+}
+
+void MusicalStaff::setLinesThickness(qreal const thickness)
+{
+    if (thickness != m_linesThickness) {
+        m_linesThickness = thickness;
+        m_stateChange |= StateChange::Geometry;
+        update();
+
+        emit linesThicknessChanged(m_linesThickness);
     }
 }
 

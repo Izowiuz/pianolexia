@@ -180,10 +180,10 @@ Item {
                                 RowLayout {
                                     FieldLabel {
                                         Layout.fillWidth: true
-                                        text: qsTr("Preview")
+                                        text: qsTr("Staff preview")
                                     }
                                     Button {
-                                        text: qsTr("Reset appearance")
+                                        text: qsTr("Reset staff appearance")
                                     }
                                 }
 
@@ -192,6 +192,8 @@ Item {
                                     Layout.preferredHeight: 160
 
                                     linesColor: Theme.text
+                                    staffSpace: staffSpaceSlider.value
+                                    linesThickness: staffLinesThicknessSlider.value
                                 }
                             }
                         }
@@ -349,19 +351,23 @@ Item {
                                 }
 
                                 SliderField {
-                                    label: qsTr("Staff size")
-                                    from: 50
-                                    to: 100
-                                    stepSize: 5
-                                    value: 100
+                                    id: staffSpaceSlider
+
+                                    label: qsTr("Staff space [px]")
+                                    from: 8
+                                    to: 40
+                                    stepSize: 1
+                                    value: 30
                                 }
 
                                 SliderField {
-                                    label: qsTr("Staff line width")
-                                    from: 0.6
-                                    to: 3
-                                    stepSize: 0.1
-                                    value: 1.3
+                                    id: staffLinesThicknessSlider
+
+                                    label: qsTr("Staff line thickness [px]")
+                                    from: 0.5
+                                    to: 4
+                                    stepSize: 0.5
+                                    value: 2
                                     decimals: 1
                                 }
                             }

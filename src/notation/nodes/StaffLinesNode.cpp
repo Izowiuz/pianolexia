@@ -27,8 +27,10 @@ void StaffLinesNode::apply(StaffParameters const& parameters, StateChanges const
     if (stateChanges.testFlag(StateChange::Geometry)) {
         float const left = 0;
         float const right = parameters.width;
-        float const top = parameters.height / 2 - 2 * parameters.staffSpace - 0.5F;
-        float const bottom = parameters.height / 2 - 2 * parameters.staffSpace + 0.5F;
+        float const top = parameters.height / 2 - 2 * parameters.staffSpace -
+                          parameters.linesThickness / 2;
+        float const bottom = parameters.height / 2 - 2 * parameters.staffSpace +
+                             parameters.linesThickness / 2;
 
         auto* v = geometry()->vertexDataAsPoint2D();
         for (std::size_t i = 0; i < 5; ++i) {

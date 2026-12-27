@@ -13,10 +13,11 @@ Q_DECLARE_FLAGS(StateChanges, StateChange)
 Q_DECLARE_OPERATORS_FOR_FLAGS(StateChanges)
 
 struct StaffParameters {
-    float width{ 0 };
-    float height{ 0 };
-    float staffSpace{ 0 };
+    float width{ 400 };
+    float height{ 100 };
+    float staffSpace{ 30 };
     QColor linesColor{ Qt::white };
+    float linesThickness{ 2 };
 };
 
 }   // namespace pianolexia::notation
