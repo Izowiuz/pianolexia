@@ -29,8 +29,7 @@ void StaffLinesNode::apply(SystemData const& parameters, StateChanges const stat
 
         float const left = 0;
         float const right = parameters.width;
-        float const top = std::round(parameters.height / 2 - 2 * parameters.staffSpace -
-                                     thickness / 2);
+        float const top = 0;
         float const bottom = top + thickness;
 
         auto* v = geometry()->vertexDataAsPoint2D();

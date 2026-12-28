@@ -14,6 +14,8 @@ MusicalSystem::MusicalSystem(QQuickItem* parent)
 {
     // I *do* want to have stuff in my MusicalSystem.
     setFlag(ItemHasContents);
+
+    rebuildImplicitHeight();
 }
 
 void MusicalSystem::geometryChange(QRectF const& newGeometry, QRectF const& oldGeometry)
@@ -22,8 +24,8 @@ void MusicalSystem::geometryChange(QRectF const& newGeometry, QRectF const& oldG
     if (newGeometry.size() != oldGeometry.size()) {
         m_stateChange |= StateChange::Geometry;
 
-        // Tell Qt that we need to update and redraw.
-        update();
+        // Tell Qt that we want to polish.
+        polish();
     }
 
     // Docs say it is necessary.
@@ -40,6 +42,7 @@ QSGNode* MusicalSystem::updatePaintNode(QSGNode* previousUpdateNode,
         node = new SystemNode;
 
         // TODO: move it somewhere else
+        node->addStaff();
         node->addStaff();
 
         m_stateChange |= StateChange::Geometry | StateChange::Appearance;
@@ -107,6 +110,7 @@ void MusicalSystem::setStaffSpace(qreal const staffSpace)
     if (staffSpace != m_staffSpace) {
         m_staffSpace = staffSpace;
         m_font = rebuildFont();
+        rebuildImplicitHeight();
 
         m_stateChange |= StateChange::Geometry;
         polish();
@@ -131,6 +135,7 @@ void MusicalSystem::setLinesThickness(qreal const thickness)
 {
     if (thickness != m_linesThickness) {
         m_linesThickness = thickness;
+        rebuildImplicitHeight();
 
         m_stateChange |= StateChange::Geometry;
         update();
@@ -158,6 +163,12 @@ QFont MusicalSystem::rebuildFont() const
     font.setPixelSize(static_cast<int>(4 * m_staffSpace));
 
     return font;
+}
+
+void MusicalSystem::rebuildImplicitHeight()
+{
+    setImplicitHeight(2 * m_staffSpace + 2 * (4 * m_staffSpace) + 5 * m_staffSpace +
+                      2 * m_staffSpace + 2 * (0.5 * std::max(1.0, std::round(m_linesThickness))));
 }
 
 }   // namespace pianolexia::notation

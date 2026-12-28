@@ -1,6 +1,6 @@
 #pragma once
 
-#include <QSGNode>
+#include <QSGTransformNode>
 
 #include "StaffState.hpp"
 
@@ -11,20 +11,23 @@ namespace pianolexia::notation
 
 class StaffLinesNode;
 
-class StaffNode final : public QSGNode
+class StaffNode final : public QSGTransformNode
 {
     Q_DISABLE_COPY_MOVE(StaffNode)
 
 public:
-    StaffNode();
+    explicit StaffNode(std::size_t staffIndex);
     ~StaffNode() override = default;
 
     // Updates StaffNode according to the specified parameters.
-    void apply(SystemData const& parameters, StateChanges stateChanges) const;
+    void apply(SystemData const& parameters, StateChanges stateChanges);
 
 private:
     // Staff lines of the staff.
     StaffLinesNode* m_staffLines{ nullptr };
+
+    // Index of this staff.
+    std::size_t m_staffIndex{ 0 };
 };
 
 }   // namespace pianolexia::notation

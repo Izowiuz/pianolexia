@@ -21,7 +21,7 @@ SystemNode::SystemNode()
 void SystemNode::apply(SystemData const& parameters, StateChanges const stateChanges)
 {
     // Update staff nodes.
-    for (auto const* staff : m_staffNodes) {
+    for (auto* staff : m_staffNodes) {
         staff->apply(parameters, stateChanges);
     }
 
@@ -62,7 +62,7 @@ void SystemNode::apply(SystemData const& parameters, StateChanges const stateCha
 
 void SystemNode::addStaff()
 {
-    auto* staff = new StaffNode();
+    auto* staff = new StaffNode(m_staffNodes.size());
     m_staffNodes.push_back(staff);
 
     insertChildNodeBefore(staff, m_timelineNode);

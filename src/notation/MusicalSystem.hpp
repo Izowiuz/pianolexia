@@ -98,6 +98,9 @@ private:
 
     // Makes sure that font is correct after any changes of related Q_PROPERTY.
     QFont rebuildFont() const;
+
+    // Makes sure that implicit height of MusicalSystem is correct.
+    void rebuildImplicitHeight();
 };
 
 }   // namespace pianolexia::notation

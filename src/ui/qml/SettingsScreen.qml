@@ -189,7 +189,6 @@ Item {
 
                                 MusicalSystem {
                                     Layout.fillWidth: true
-                                    Layout.preferredHeight: 240
 
                                     linesColor: Theme.text
                                     staffSpace: staffSpaceSlider.value
