@@ -71,6 +71,7 @@ SOURCES
     "notation/nodes/SystemNode.cpp"
     "notation/nodes/SymbolNode.hpp"
     "notation/nodes/SymbolNode.cpp"
+    "timeline/AVLTree.hpp"
 RESOURCES
     "ui/images/game-tiles/chords.svg"
     "ui/images/game-tiles/ear-training.svg"
